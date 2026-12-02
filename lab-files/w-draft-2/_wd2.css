@@ -1,0 +1,428 @@
+/* w-draft-2 — ход драфта поверх места графика (состояние «Драфт») */
+html.wd2 .wl-pre .d3 { position: relative; }
+html.wd2 .wl-pre [data-wd="gold"] > * { visibility: hidden; }
+.wd2-box { position: absolute; left: 0; right: 0; z-index: 3; display: flex; flex-direction: column; overflow: auto; }
+.wd2-box > .wdr { flex: 1; display: flex; flex-direction: column; margin: 0; border: 0; background: none; }
+.wd2-box .wdr-note { margin-top: auto; }
+
+/* dota — как в самой Доте: стороны по краям, таймер по центру, ходящая сторона светлее */
+.wdt { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: start; padding: 8px 0 16px; }
+.wdt-side { display: flex; flex-direction: column; gap: 10px; transition: opacity .2s; }
+.wdt-side:not(.is-on) { opacity: .55; }
+.wdt-side.b { align-items: flex-end; }
+.wdt-tm { display: flex; align-items: center; gap: 10px; } .wdt-side.b .wdt-tm { flex-direction: row-reverse; text-align: right; }
+.wdt-tm img { width: 32px; height: 32px; object-fit: contain; } .wdt-tm span { display: flex; flex-direction: column; }
+.wdt-tm b { font: 600 15px/18px var(--w-font, system-ui); } .wdt-tm small { font: 600 11px/14px var(--w-font, system-ui); }
+.rad { color: #3dd68c; } .dire { color: #ff6369; }
+.wdt-pk { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
+.wdt-side.b .wdt-pk { direction: rtl; }
+.wdt-pk .wdt-s { width: 100%; aspect-ratio: 16 / 9; }
+.wdt-bn { display: flex; gap: 4px; } .wdt-side.b .wdt-bn { flex-direction: row-reverse; }
+.wdt-bn .wdt-s { width: 36px; height: 20px; }
+.wdt-s { display: grid; place-items: center; border-radius: 4px; object-fit: cover; background: #141417; box-shadow: inset 0 0 0 1px #ffffff10; font: 500 10px/1 var(--w-font, system-ui); color: #a78bfa; }
+img.wdt-s.is-ban { filter: grayscale(1) brightness(.5); }
+.wdt-s.is-now { box-shadow: inset 0 0 0 1px #8b5cf6; background: #1c1b26; animation: wdt-p 1.2s ease-in-out infinite; }
+@keyframes wdt-p { 50% { background: #2a2540; } }
+.wdt-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 120px; padding-top: 4px; text-align: center; }
+.wdt-mid small { font: 500 12px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.wdt-mid b { font: 700 36px/1 'JetBrains Mono', ui-monospace, monospace; }
+.wdt-mid span { font: 600 13px/16px var(--w-font, system-ui); }
+.wdt-ord { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; padding: 12px 0 0; border-top: 1px solid var(--w-border, #ffffff10); }
+.wdt-o { height: 22px; border-radius: 3px; background: #141417; overflow: hidden; border-top: 2px solid; }
+.wdt-o.a { border-top-color: #30a46c; } .wdt-o.b { border-top-color: #e5484d; }
+.wdt-o.is-ban img { filter: grayscale(1) brightness(.5); }
+.wdt-o img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wdt-o.is-now { background: #2a2540; box-shadow: inset 0 0 0 1px #8b5cf6; }
+
+/* phase — по фазам, крупно — чей ход */
+.wdp-now { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; margin: 4px 0 16px; border-radius: 12px; background: #ffffff0a; }
+.wdp-now.rad { background: #30a46c1f; } .wdp-now.dire { background: #e5484d1f; }
+.wdp-now img { width: 40px; height: 40px; object-fit: contain; } .wdp-now span { display: flex; flex-direction: column; }
+.wdp-now small { font: 500 12px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); } .wdp-now b { font: 600 18px/24px var(--w-font, system-ui); }
+.wdp-now em { font: 700 28px/1 'JetBrains Mono', ui-monospace, monospace; font-style: normal; }
+.wdp { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.wdp-ph { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 10px; }
+.wdp-ph > small { font: 600 11px/14px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.wdp-ph > div { display: flex; gap: 4px; }
+.wdp-ph.is-now { background: #1c1b26; box-shadow: inset 0 0 0 1px #8b5cf6; } .wdp-ph.is-now > small { color: #a78bfa; }
+.wdp-ph.is-wait { opacity: .4; }
+.wdp-ph .wdr-o i { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 3px; background: #141417; }
+.wdp-ph .wdr-o.is-now i { background: #2a2540; animation: wdt-p 1.2s ease-in-out infinite; }
+.wdp-ph .wdr-o i { width: 44px; height: 25px; } .wdp-ph .wdr-o.is-ban i { width: 30px; height: 17px; margin-top: 8px; }
+
+/* v5–v7 — крупно, на весь центр */
+.wd2-box > .wdr--d2, .wd2-box > .wdr--sl, .wd2-box > .wdr--p2 { justify-content: space-evenly; gap: 20px; padding: 8px 4px 12px; }
+.wl-slot.wd2-in .d3-n { color: var(--w-fg, #fafafa); }
+.d2-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.d2-tm { display: flex; align-items: center; gap: 12px; opacity: .55; transition: opacity .2s; } .d2-tm.is-on { opacity: 1; }
+.d2-tm.b { flex-direction: row-reverse; text-align: right; }
+.d2-tm img { width: 44px; height: 44px; object-fit: contain; } .d2-tm span { display: flex; flex-direction: column; }
+.d2-tm b { font: 600 20px/24px var(--w-font, system-ui); } .d2-tm small { font: 600 12px/16px var(--w-font, system-ui); }
+.d2-now { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 160px; }
+.d2-now small { font: 500 12px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.d2-now > b { font: 700 48px/1 'JetBrains Mono', ui-monospace, monospace; }
+.d2-who { padding: 3px 10px; border-radius: 999px; font: 600 13px/18px var(--w-font, system-ui); background: #ffffff0f; }
+.d2-who.rad { color: #3dd68c; background: #30a46c1f; } .d2-who.dire { color: #ff6369; background: #e5484d1f; }
+.d2-mid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.d2-side { display: flex; flex-direction: column; gap: 12px; transition: opacity .2s; } .d2-side.is-off { opacity: .6; }
+.d2-pk { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.d2-side.b .d2-pk { direction: rtl; } .d2-side.b .d2-pk > * { direction: ltr; }
+.d2-c { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.d2-c img, .d2-c i { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; object-fit: cover; background: #141417; box-shadow: inset 0 0 0 1px #ffffff12; }
+.d2-c b { font: 600 13px/16px var(--w-font, system-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 16px; }
+.d2-c small { font: 500 12px/14px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); min-height: 14px; }
+.d2-c.is-now i { background: #1c1b26; box-shadow: inset 0 0 0 2px #8b5cf6, 0 0 24px #8b5cf640; animation: wdt-p 1.2s ease-in-out infinite; } .d2-c.is-now b { color: #a78bfa; font-weight: 500; }
+.d2-bn { display: flex; align-items: center; gap: 6px; } .d2-side.b .d2-bn { flex-direction: row-reverse; }
+.d2-bn small { font: 500 12px/1 var(--w-font, system-ui); color: var(--w-muted-fg, #71717a); margin: 0 4px; }
+.d2-b { display: block; width: 48px; height: 27px; border-radius: 4px; object-fit: cover; background: #141417; box-shadow: inset 0 0 0 1px #ffffff12; }
+img.d2-b { filter: grayscale(1) brightness(.55); } .d2-b.is-now { box-shadow: inset 0 0 0 2px #8b5cf6; background: #1c1b26; animation: wdt-p 1.2s ease-in-out infinite; }
+.d2-ord { display: flex; gap: 10px; padding-top: 14px; border-top: 1px solid var(--w-border, #ffffff10); }
+.d2-og { display: flex; flex-direction: column; gap: 6px; min-width: 0; } .d2-og > small { font: 500 11px/1 var(--w-font, system-ui); color: var(--w-muted-fg, #71717a); }
+.d2-og > div { display: flex; gap: 3px; }
+.d2-o { flex: 1; height: 26px; border-radius: 3px; background: #141417; overflow: hidden; border-top: 2px solid; }
+.d2-o.a { border-top-color: #30a46c; } .d2-o.b { border-top-color: #e5484d; }
+.d2-o img { width: 100%; height: 100%; object-fit: cover; display: block; } .d2-og.is-ban .d2-o img { filter: grayscale(1) brightness(.55); }
+.d2-o.is-now { background: #2a2540; box-shadow: inset 0 0 0 1px #8b5cf6; }
+/* slots */
+.sl-bn { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.sl-bs { display: flex; flex-direction: column; gap: 10px; } .sl-bs.b { align-items: flex-end; }
+.sl-bs small { font: 500 12px/1 var(--w-font, system-ui); color: var(--w-muted-fg, #71717a); }
+.sl-bs > div { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100%; }
+.d3b { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; object-fit: cover; background: #141417; box-shadow: inset 0 0 0 1px #ffffff12; }
+img.d3b { filter: grayscale(1) brightness(.55); } .d3b.is-now { box-shadow: inset 0 0 0 2px #8b5cf6; background: #1c1b26; animation: wdt-p 1.2s ease-in-out infinite; }
+.sl-note { margin: 0; text-align: center; font: 500 13px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+/* phase2 */
+.p2 { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 14px 18px; }
+.p2-ph { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #ffffff05; box-shadow: inset 0 0 0 1px #ffffff0d; }
+.p2-ph > small { font: 600 12px/14px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.p2-ph > div { display: flex; gap: 6px; }
+.p2-ph.is-now { background: #1c1b26; box-shadow: inset 0 0 0 1px #8b5cf6; } .p2-ph.is-now > small { color: #a78bfa; } .p2-ph.is-wait { opacity: .45; }
+.p2-o { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 4px; border-top: 2px solid; }
+.p2-o.a { border-color: #30a46c; } .p2-o.b { border-color: #e5484d; }
+.p2-o img, .p2-o i { display: block; width: 64px; height: 36px; border-radius: 4px; object-fit: cover; background: #141417; }
+.p2-ph.is-ban .p2-o img, .p2-ph.is-ban .p2-o i { width: 48px; height: 27px; } .p2-ph.is-ban .p2-o img { filter: grayscale(1) brightness(.55); }
+.p2-o.is-now i { background: #2a2540; box-shadow: inset 0 0 0 1px #8b5cf6; animation: wdt-p 1.2s ease-in-out infinite; }
+.p2-o em { font: 500 10px/1 var(--w-font, system-ui); font-style: normal; color: var(--w-muted-fg, #71717a); }
+.p2 { display: flex; flex-wrap: wrap; justify-content: center; }
+
+/* v8 dota3 — как в Доте, без подписей, в нашем визуале; внизу шанс по ходам */
+.wd2-box > .wdr--d3 { justify-content: space-evenly; gap: 24px; padding: 8px 4px 12px; }
+.d3-t { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.d3-t b { font: 600 40px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: -.02em; }
+.d3-t small { font: 500 13px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.d3-m { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.d3s { display: flex; flex-direction: column; gap: 12px; transition: opacity .2s; } .d3s.is-off { opacity: .5; }
+.d3s-h { display: flex; align-items: center; gap: 8px; } .d3s.b .d3s-h { flex-direction: row-reverse; }
+.d3s-h img { width: 28px; height: 28px; object-fit: contain; }
+.d3s-h i { width: 6px; height: 6px; border-radius: 50%; } .d3s-h i.rad { background: #30a46c; } .d3s-h i.dire { background: #e5484d; }
+.d3s.is-on .d3s-h i { box-shadow: 0 0 0 3px #ffffff14; animation: wdt-p 1.2s ease-in-out infinite; }
+.d3s-p { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; } .d3s.b .d3s-p { direction: rtl; }
+.d3c { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; object-fit: cover; background: var(--w-card, #0f0f11); box-shadow: inset 0 0 0 1px var(--w-border, #ffffff14); }
+.d3c.is-now { box-shadow: inset 0 0 0 1px #8b5cf6, 0 0 0 4px #8b5cf61f; animation: wdt-p 1.2s ease-in-out infinite; }
+.d3s-b { display: flex; gap: 6px; } .d3s.b .d3s-b { flex-direction: row-reverse; }
+.d3n { display: block; width: 40px; height: 23px; border-radius: 4px; object-fit: cover; background: var(--w-card, #0f0f11); box-shadow: inset 0 0 0 1px var(--w-border, #ffffff14); }
+img.d3n { filter: grayscale(1) brightness(.5); } .d3n.is-now { box-shadow: inset 0 0 0 1px #8b5cf6; animation: wdt-p 1.2s ease-in-out infinite; }
+.d3g { position: relative; height: 96px; margin: 0 40px 0 0; }
+.d3g svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.d3g-m { stroke: var(--w-border, #ffffff1f); stroke-dasharray: 3 4; } .d3g line:not(.d3g-m) { stroke: #ffffff26; }
+.d3g path.rad { fill: #30a46c26; } .d3g path.dire { fill: #e5484d26; }
+.d3g polyline { fill: none; stroke: #fafafa; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.d3g-v { position: absolute; transform: translate(8px, -50%); display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: #27272a; box-shadow: 0 0 0 1px #ffffff1f; font: 500 12px/16px 'JetBrains Mono', ui-monospace, monospace; white-space: nowrap; transition: left .3s, top .3s; }
+.d3g-v img { width: 14px; height: 14px; object-fit: contain; }
+
+/* v9 center — по центру таймер, баны и крупно шанс по ходам; драфт — в нижней панели */
+.wd2-box > .wdr--c9 { gap: 16px; padding: 8px 4px 52px; }
+.c9-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.c9-b { display: flex; gap: 6px; } .c9-b.b { justify-content: flex-end; flex-direction: row-reverse; }
+.c9-t { display: flex; align-items: center; gap: 10px; } .c9-t img { width: 28px; height: 28px; object-fit: contain; }
+.c9-t b { font: 600 36px/1 'JetBrains Mono', ui-monospace, monospace; } .c9-t small { font: 500 13px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.c9-g { position: relative; flex: 1; min-height: 180px; margin-right: 48px; }
+.c9-g svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.c9-g path.rad { fill: #30a46c26; } .c9-g path.dire { fill: #e5484d26; }
+.c9-g polyline { fill: none; stroke: #fafafa; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.c9-g circle { vector-effect: non-scaling-stroke; } .c9-g circle.rad { fill: #3dd68c; } .c9-g circle.dire { fill: #ff6369; }
+.c9-l { position: absolute; left: 0; display: inline-flex; align-items: center; gap: 6px; font: 500 12px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); z-index: 1; }
+.c9-l.a { top: 0; } .c9-l.b { bottom: 0; } .c9-l img { width: 16px; height: 16px; object-fit: contain; }
+.c9-x { position: absolute; left: 0; right: 0; bottom: -24px; height: 20px; }
+.c9-ph { position: absolute; top: 4px; padding-left: 4px; border-left: 1px solid var(--w-border, #ffffff1f); font: 500 11px/14px var(--w-font, system-ui); color: var(--w-muted-fg, #71717a); white-space: nowrap; overflow: hidden; }
+.c9-ph.is-now { color: #a78bfa; border-color: #8b5cf6; }
+/* нижняя панель: текущий слот пика светится; данных ещё нет — «—» */
+.wl-slot.wd2-now .d3-i > i { box-shadow: inset 0 0 0 2px #8b5cf6, 0 0 16px #8b5cf640; background: #1c1b26; animation: wdt-p 1.2s ease-in-out infinite; }
+html.wd2-nodata .wl-pre .d3-row .wb2-nt, html.wd2-nodata .wl-pre .d3-row .wb2-cd b, html.wd2-nodata .wl-pre .d3-row .d3-sc b, html.wd2-nodata .wl-pre .d3-row .d3-k { color: var(--w-muted-fg, #71717a) !important; }
+html.wd2-nodata .wl-pre .d3-row .wb2-at { visibility: visible !important; }
+.c9-d { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; } .c9-d.rad { background: #3dd68c; } .c9-d.dire { background: #ff6369; }
+/* v10 — драфт закончился: драфт в центре гаснет, под ним график с прогнозом до 12′ */
+.wd2-box { transition: opacity .6s; } html.wd2-done .wd2-box { opacity: 0; pointer-events: none; }
+html.wd2-done .wl-pre [data-wd="gold"] > * { visibility: visible; }
+
+/* v12+ — финал драфта: 5 с по центру шанс по драфту, потом плавно прогноз до 12′ */
+.wdr--c9.is-fin { justify-content: center; align-items: center; }
+.c9-fin { display: flex; flex-direction: column; align-items: center; gap: 16px; width: min(640px, 100%); animation: c9-in .6s ease-out both; }
+@keyframes c9-in { from { opacity: 0; transform: translateY(8px); } }
+.c9-fin > small { font: 500 13px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.c9-fr { display: flex; justify-content: space-between; width: 100%; }
+.c9-fr span { display: flex; align-items: center; gap: 10px; opacity: .55; } .c9-fr span.on { opacity: 1; }
+.c9-fr img { width: 32px; height: 32px; object-fit: contain; } .c9-fr em { font: 600 16px/20px var(--w-font, system-ui); font-style: normal; }
+.c9-fr b { font: 600 44px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: -.02em; }
+.c9-fb { display: flex; width: 100%; height: 6px; border-radius: 3px; overflow: hidden; gap: 2px; }
+.c9-fb i { display: block; height: 100%; transition: width .6s; } .c9-fb .rad { background: #30a46c; } .c9-fb .dire { background: #e5484d; }
+html.wd2-skin .wd2-box { transition: opacity 1.2s ease; }
+html.wd2-skin.wd2-done .wl-pre [data-wd="gold"] > * { animation: wd2-fade 1.2s ease both; }
+@keyframes wd2-fade { from { opacity: 0; } }
+
+/* виды без фиолетового — ближе к нижней панели (серые плашки с рамкой, белый, цвета сторон) */
+html.wd2-skin .wdr-clock { color: var(--w-fg, #fafafa); }
+html.wd2-skin .c9-ph.is-now { color: var(--w-fg, #fafafa); border-color: #ffffff66; }
+html.wd2-skin .d3n.is-now, html.wd2-skin .wl-slot.wd2-now .d3-i > i { background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffffb3; animation: wd2-p 1.2s ease-in-out infinite; }
+@keyframes wd2-p { 50% { background: #ffffff1f; } }
+html.wd2-skin .wd2-box > .wdr--c9 { padding: 16px 0 48px; gap: 20px; }
+html.wd2-skin .c9-top { padding: 0 2px; }
+html.wd2-skin .c9-g { margin: 0 56px 0 0; }
+/* panel — таймер серой плашкой, как время в нижней панели */
+html.wd2-skin--panel .c9-t b { padding: 4px 12px; border-radius: 4px; background: #27272a; box-shadow: 0 0 0 1px #ffffff1f; font-size: 28px; font-weight: 500; }
+html.wd2-skin--panel .c9-t small { padding: 3px 8px; border-radius: 4px; box-shadow: 0 0 0 1px #ffffff1f; font-size: 12px; }
+/* quiet — без плашек, всё тише: таймер белым, текущий слот пунктиром */
+html.wd2-skin--quiet .c9-t b { font-size: 32px; font-weight: 500; }
+html.wd2-skin--quiet .d3n.is-now, html.wd2-skin--quiet .wl-slot.wd2-now .d3-i > i { box-shadow: none; outline: 1px dashed #ffffff80; outline-offset: -1px; animation: none; background: #ffffff08; }
+html.wd2-skin--quiet .c9-g polyline { stroke-width: 1.5; } html.wd2-skin--quiet .c9-g path.rad { fill: #30a46c1a; } html.wd2-skin--quiet .c9-g path.dire { fill: #e5484d1a; }
+/* card — верх и график отдельными карточками, как блоки страницы */
+html.wd2-skin--card .c9-top { padding: 12px 16px; border-radius: 12px; background: var(--w-card, #0f0f11); box-shadow: inset 0 0 0 1px var(--w-border, #ffffff14); }
+html.wd2-skin--card .c9-t b { font-size: 28px; font-weight: 500; }
+html.wd2-skin--card .c9-g { margin: 0 56px 0 16px; }
+/* дирижёр 06.11: баны Dire прижаты к правому краю, напротив Radiant (при row-reverse «начало» — справа) */
+.c9-b.b { justify-content: flex-start; }
+/* отступы (дирижёр 06.11: «все отступы проверить»): слева и справа — по 16 px, вровень с шапкой и нижней панелью; у карточки — внутренний 16 */
+html.wd2-skin .wd2-box > .wdr--c9 { padding: 16px 16px 48px; }
+html.wd2-skin--card .wd2-box > .wdr--c9 { padding: 16px 0 48px; }
+html.wd2-skin--card .c9-g { margin: 0 72px 0 16px; } html.wd2-skin--card .c9-x { left: 0; }
+/* v18+ — итог шанса по драфту съезжает к низу графика (место ромбиков событий — до начала их нет) и остаётся до старта */
+.c9-fin { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+html.wd2-dock.wd2-done .wd2-box { opacity: 1; background: none; }
+html.wd2-dock.wd2-done .c9-fin { transform: translateY(var(--dy, 0)) scale(.6); }
+html.wd2-dock.wd2-done .c9-fin > small { opacity: .8; }
+/* v18+ (WD2_SOFT) — плавно: драфт гаснет 0,5 с → итог проявляется 0,9 с → через 5 с медленно съезжает вниз (1,8 с) → матч начался: растворяется (1,4 с) */
+html.wd2-soft [data-wd="draft"] > .wdr { transition: opacity .5s ease; } html.wd2-soft [data-wd="draft"].wdr-out > .wdr { opacity: 0; }
+html.wd2-soft .c9-fin { animation: c9-in2 .9s ease-out both; transition: transform 1.8s cubic-bezier(.4,0,.2,1), opacity 1.4s ease, filter 1.4s ease; }
+@keyframes c9-in2 { from { opacity: 0; transform: scale(.96); filter: blur(4px); } }
+html.wd2-soft.wd2-go .c9-fin { opacity: 0; filter: blur(4px); }
+/* дирижёр 06.11: «из большого в маленькое — плавный съезд вниз, и график проявляется в момент съезда, а не переключением»
+   — анимация появления держала transform и съезд прыгал: после появления её снимаем; график проявляется прозрачностью вместе со съездом (1,8 с) */
+html.wd2-soft.wd2-done .c9-fin { animation: none; }
+html.wd2-soft .wl-pre [data-wd="gold"] > * { visibility: visible !important; opacity: 0; pointer-events: none; transition: opacity 1.8s cubic-bezier(.4,0,.2,1); }
+html.wd2-soft.wd2-done .wl-pre [data-wd="gold"] > * { opacity: 1; pointer-events: auto; animation: none; }
+html.wd2-soft.wd2-fin-in .c9-fin { animation: none; }
+/* телефон / узко (дирижёр 06.11: «размеры на телефоне проверь»): таймер — отдельной строкой по центру, баны сторон — ниже в две колонки, мельче; итог шанса — мельче */
+body:not(.is-desk) .c9-top { grid-template-columns: 1fr 1fr; grid-template-areas: "t t" "a b"; gap: 10px 12px; }
+body:not(.is-desk) .c9-t { grid-area: t; justify-self: center; } body:not(.is-desk) .c9-b.a { grid-area: a; } body:not(.is-desk) .c9-b.b { grid-area: b; }
+body:not(.is-desk) .c9-b { gap: 3px; min-width: 0; } body:not(.is-desk) .c9-b .d3n { width: auto; flex: 1 1 0; min-width: 0; max-width: 40px; aspect-ratio: 16 / 9; height: auto; }
+body:not(.is-desk) .c9-t b { font-size: 26px; } body:not(.is-desk) .c9-t img { width: 22px; height: 22px; }
+html.wd2-skin body:not(.is-desk) .wd2-box > .wdr--c9 { padding: 12px 12px 44px; gap: 12px; }
+html.wd2-skin body:not(.is-desk) .c9-g { margin-right: 52px; min-height: 140px; }
+body:not(.is-desk) .c9-ph { font-size: 10px; }
+body:not(.is-desk) .c9-fr b { font-size: 30px; } body:not(.is-desk) .c9-fr em { font-size: 13px; max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } body:not(.is-desk) .c9-fr img { width: 24px; height: 24px; }
+body:not(.is-desk) .c9-fin { width: 100%; padding: 0 4px; box-sizing: border-box; }
+/* телефон 390: баны — каждая сторона своей строкой во всю ширину (крупнее); в итоге — только лого и проценты, без названий */
+@media (max-width: 560px) {
+  body:not(.is-desk) .c9-top { grid-template-columns: 1fr; grid-template-areas: "t" "a" "b"; }
+  body:not(.is-desk) .c9-b.b { flex-direction: row; justify-content: flex-start; }
+  body:not(.is-desk) .c9-b .d3n { max-width: none; }
+  body:not(.is-desk) .c9-fr em { display: none; }
+}
+/* WD2_VL — начало каждой фазы тонкой линией через весь график, как отметки 12′ / 30′ на графике золота */
+.c9-vl { position: absolute; top: 0; bottom: -24px; width: 1px; background: var(--w-border, #ffffff14); pointer-events: none; }
+/* дирижёр 06.11: подписи фаз и линии — убрать, только график */
+html.wd2-noph .c9-x, html.wd2-noph .c9-vl { display: none; }
+html.wd2-noph.wd2-skin .wd2-box > .wdr--c9 { padding-bottom: 32px; }
+/* WD2_PRE — «Пики готовы» открыто сразу: всё на местах без анимаций */
+html.wd2-instant .wd2-box, html.wd2-instant .c9-fin, html.wd2-instant .wl-pre [data-wd="gold"] > * { transition: none !important; animation: none !important; }
+
+/* v20–v23 (WD2_POOL, дирижёр 11.11): пики — общие для команды, по игрокам — только когда карта началась */
+.wd2-pool { display: flex; gap: 3px; margin-top: 6px; transition: opacity .6s; }
+.d3-five.b .wd2-pool { justify-content: flex-end; }
+.wd2-pool i { width: 30px; height: 17px; border-radius: 3px; background: #ffffff0a center/cover; box-shadow: inset 0 0 0 1px #ffffff14; }
+.wd2-pool i.is-now { box-shadow: none; outline: 1px dashed #ffffff80; outline-offset: -1px; }
+.wd2-pool.is-out { opacity: 0; }
+.wl-slot.wd2-wait .d3-i > i { background: #ffffff05; }
+.wl-slot.wd2-blind .d3-n { opacity: .35; }
+.wl-slot.wd2-guess .d3-i > i { opacity: .5; outline: 1px dashed #ffffff73; outline-offset: -1px; }
+.wl-slot .d3-i { position: relative; }
+.wl-slot.wd2-guess .d3-i::after { content: '?'; position: absolute; left: -4px; top: -4px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: #27272a; color: #fafafa; font: 600 9px/1 var(--w-font, system-ui); }
+.wd2-cp { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 0; }
+.wd2-cp > div { display: flex; gap: 6px; } .wd2-cp > .b { flex-direction: row-reverse; }
+.wd2-cp > small { white-space: nowrap; font: 500 12px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.wd2-cp i { width: 72px; height: 40px; border-radius: 6px; background: #ffffff08 center/cover; box-shadow: inset 0 0 0 1px #ffffff14; }
+.wd2-cp i.is-now { box-shadow: none; outline: 1px dashed #ffffff80; outline-offset: -1px; animation: wd2-p 1.2s ease-in-out infinite; }
+.c9-fin .wd2-cp { justify-content: center; padding-top: 20px; } .c9-fin .wd2-cp i { width: 56px; height: 32px; }
+
+/* v24–v27 (WD2_CL, дирижёр 11.11): пики в центре, график сдвинут */
+html.wd2-cl .wdr--c9 > .c9-top { order: 0; } html.wd2-cl .wdr--c9 > .wd2-tug { order: 1; } html.wd2-cl .wdr--c9 > .wd2-cp { order: 2; } html.wd2-cl .wdr--c9 > .c9-g { order: 3; }
+html.wd2-cl:is(.wd2-cl--big, .wd2-cl--tug, .wd2-cl--low) .wdr--c9 > .wd2-cp { gap: 24px; padding: 0; }
+html.wd2-cl:is(.wd2-cl--big, .wd2-cl--tug, .wd2-cl--low) .wdr--c9 > .wd2-cp > div { flex: 1; gap: 8px; }
+html.wd2-cl:is(.wd2-cl--big, .wd2-cl--tug, .wd2-cl--low) .wdr--c9 > .wd2-cp i { flex: 1; width: auto; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; }
+/* big — пики на всю ширину посередине, график низкой полосой снизу */
+html.wd2-cl--big .wdr--c9 > .wd2-cp { flex: 1; }
+html.wd2-cl--big .wdr--c9 > .c9-g { flex: 0 0 96px; min-height: 96px; }
+/* low — график сверху компактно, пики внизу, у игроков */
+html.wd2-cl--low .wdr--c9 > .c9-g { order: 1; flex: 0 0 150px; min-height: 150px; }
+html.wd2-cl--low .wdr--c9 > .wd2-cp { order: 2; margin-top: auto; }
+/* tug — без графика: шанс по драфту полосой */
+html.wd2-cl--tug .wdr--c9 > .c9-g { display: none; }
+html.wd2-cl--tug .wdr--c9:not(.is-fin) { justify-content: center; gap: 40px; }
+.wd2-tug { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+.wd2-tug > span:not(.wd2-tug__b) { display: flex; align-items: center; gap: 8px; font: 500 13px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.wd2-tug img { width: 20px; height: 20px; object-fit: contain; }
+.wd2-tug b { font: 600 28px/1 'JetBrains Mono', ui-monospace, monospace; color: var(--w-fg, #fafafa); }
+.wd2-tug__b { position: relative; display: flex; gap: 2px; height: 8px; }
+.wd2-tug__b i { height: 100%; transition: width .6s; } .wd2-tug__b .rad { background: #30a46c; border-radius: 4px 0 0 4px; } .wd2-tug__b .dire { background: #e5484d; border-radius: 0 4px 4px 0; }
+.wd2-tug__b em { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: #fafafa; border-radius: 1px; transition: left .6s; }
+/* sides — пики колонками по краям, график между ними */
+html.wd2-cl--sides .wdr--c9:not(.is-fin) { display: grid; grid-template-columns: 136px minmax(0, 1fr) 136px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "t t t" "a g b"; gap: 20px 24px; }
+html.wd2-cl--sides .wdr--c9 > .c9-top { grid-area: t; }
+html.wd2-cl--sides .wdr--c9:not(.is-fin) > .wd2-cp { display: contents; } html.wd2-cl--sides .wdr--c9:not(.is-fin) > .wd2-cp > small { display: none; }
+html.wd2-cl--sides .wdr--c9:not(.is-fin) > .wd2-cp > div { flex-direction: column; justify-content: space-between; gap: 8px; } html.wd2-cl--sides .wdr--c9 > .wd2-cp > .a { grid-area: a; } html.wd2-cl--sides .wdr--c9 > .wd2-cp > .b { grid-area: b; }
+html.wd2-cl--sides .wdr--c9:not(.is-fin) > .wd2-cp i { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; }
+html.wd2-cl--sides .wdr--c9 > .c9-g { grid-area: g; margin: 0 56px 0 0; min-height: 0; }
+
+/* v28 (WD2_TUG2, дирижёр 11.11): полоса шанса и пики — одни узлы от первого хода до итога; итог — та же полоса крупнее */
+.wd2-tug2 { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.wd2-tug2 > small { align-self: center; font: 500 13px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); }
+.wd2-tug__r { display: flex; justify-content: space-between; }
+.wd2-tug__r span { display: flex; align-items: center; gap: 10px; opacity: .55; transition: opacity .6s; } .wd2-tug__r span.on { opacity: 1; }
+.wd2-tug__r img { width: 28px; height: 28px; object-fit: contain; transition: width .9s, height .9s; }
+.wd2-tug__r em { font: 600 15px/20px var(--w-font, system-ui); font-style: normal; color: var(--w-fg, #fafafa); }
+.wd2-tug2 .wd2-tug__r b { font: 600 32px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: -.02em; color: var(--w-fg, #fafafa); transition: font-size .9s cubic-bezier(.3,.7,.2,1); }
+.wd2-tug2 .wd2-tug__b { height: 6px; } .wd2-tug2 .wd2-tug__b i { transition: width .8s cubic-bezier(.3,.7,.2,1); }
+.wd2-tug2.is-fin .wd2-tug__r b { font-size: 48px; } .wd2-tug2.is-fin .wd2-tug__r img { width: 32px; height: 32px; }
+html.wd2-cl--tug .wd2-cp { gap: 24px; padding: 0; } html.wd2-cl--tug .wd2-cp > div { flex: 1; gap: 8px; }
+html.wd2-cl--tug .wd2-cp i { flex: 1; width: auto; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; }
+/* итог: тот же блок, без своей шапки и полосы; гаснут только баны и таймер */
+html.wd2-cl--tug .wdr--c9.is-fin { justify-content: center; align-items: stretch; }
+html.wd2-cl--tug .c9-fin:has(.wd2-tug2) { width: 100%; align-items: stretch; gap: 40px; animation: none; }
+html.wd2-cl--tug .c9-fin:has(.wd2-tug2) > :is(small, .c9-fr, .c9-fb) { display: none; }
+html.wd2-cl--tug [data-wd="draft"].wdr-out > .wdr { opacity: 1; } html.wd2-cl--tug [data-wd="draft"] .c9-top { transition: opacity .5s ease; } html.wd2-cl--tug [data-wd="draft"].wdr-out .c9-top { opacity: 0; }
+
+/* v29 (WD2_OV, дирижёр 11.11): полоса шанса с меткой и пики — отдельный слой, не перерисовывается; движется одним transform */
+.wd2-ov { position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none; }
+.wd2-ov__in { position: absolute; left: 16px; right: 16px; top: 0; display: flex; flex-direction: column; gap: 40px; transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1)); transition: transform .9s cubic-bezier(.3,.7,.2,1), opacity 1.4s ease, filter 1.4s ease; will-change: transform; }
+.wd2-ov.is-dock .wd2-ov__in { transition-duration: 1.8s, 1.4s, 1.4s; transition-timing-function: cubic-bezier(.4,0,.2,1), ease, ease; }
+.wd2-ov.is-go .wd2-ov__in { opacity: 0; filter: blur(4px); }
+.wd2-ov .wd2-tug__b { display: block; position: relative; height: 6px; border-radius: 3px; background: #e5484d; }
+.wd2-ov .wd2-tug__b i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px 0 0 3px; background: #30a46c; transition: width .8s cubic-bezier(.3,.7,.2,1); }
+.wd2-ov .wd2-tug__b em { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; border-radius: 1px; background: #fafafa; box-shadow: 0 0 0 2px var(--w-bg, #0a0a0b); transition: left .8s cubic-bezier(.3,.7,.2,1); }
+.wd2-ov .wd2-cp { gap: 24px; padding: 0; } .wd2-ov .wd2-cp > div { flex: 1; gap: 8px; }
+.wd2-ov .wd2-cp i { flex: 1; width: auto; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background-size: cover; background-position: center; }
+/* центр драфта под слоем: только баны и таймер; свой итог не показываем — итог это тот же слой */
+html.wd2-ov-on .wdr--c9:not(.is-fin) { justify-content: flex-start; }
+html.wd2-ov-on .c9-fin { visibility: hidden; }
+/* v31 (WD2_MIDL, дирижёр 11.11: «оно не по центру»): «Шанс по драфту» — посередине строки, между командами, на одной линии с процентами */
+.wd2-tug2.is-midl .wd2-tug__r { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; }
+.wd2-tug2.is-midl .wd2-tug__r > .b { justify-self: end; }
+.wd2-tug__l { font: 500 13px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); white-space: nowrap; }
+/* v32 (WD2_STILL): при открытии страницы и во время драфта блок не анимируется — только переход в итог и к низу графика */
+html.wd2-still .wd2-ov:not(.is-fin) .wd2-ov__in { transition: none; }
+/* v33 (WD2_NOGROW): итог не растёт — те же размеры, что в драфте */
+html.wd2-nogrow .wd2-tug2.is-fin .wd2-tug__r b { font-size: 32px; } html.wd2-nogrow .wd2-tug2.is-fin .wd2-tug__r img { width: 28px; height: 28px; }
+/* v34 (WD2_MOB2, дирижёр 11.11: «на мобилке баны не должны быть больше пиков»): телефон — баны мелко в две колонки под таймером, пики крупно — строка на команду, в полосе шанса — лого и проценты */
+html.wd2-mob2 body:not(.is-desk) .c9-top { grid-template-columns: 1fr 1fr; grid-template-areas: "t t" "a b"; gap: 8px 16px; }
+html.wd2-mob2 body:not(.is-desk) .c9-b { gap: 2px; } html.wd2-mob2 body:not(.is-desk) .c9-b.b { flex-direction: row-reverse; justify-content: flex-start; }
+html.wd2-mob2 body:not(.is-desk) .c9-b .d3n { flex: 1 1 0; min-width: 0; max-width: 22px; height: auto; aspect-ratio: 16 / 9; border-radius: 2px; }
+html.wd2-mob2 body:not(.is-desk) .wd2-ov__in { left: 12px; right: 12px; gap: 20px; }
+html.wd2-mob2 body:not(.is-desk) .wd2-tug__r em { display: none; }
+html.wd2-mob2 body:not(.is-desk) .wd2-tug2 .wd2-tug__r b { font-size: 24px; } html.wd2-mob2 body:not(.is-desk) .wd2-tug__r img { width: 22px; height: 22px; }
+html.wd2-mob2 body:not(.is-desk) .wd2-tug2 .wd2-tug__r { gap: 8px; } html.wd2-mob2 body:not(.is-desk) .wd2-tug__l { font-size: 11px; }
+html.wd2-mob2 body:not(.is-desk) .wd2-ov .wd2-cp { flex-direction: column; align-items: stretch; gap: 6px; }
+html.wd2-mob2 body:not(.is-desk) .wd2-ov .wd2-cp > small { display: none; }
+html.wd2-mob2 body:not(.is-desk) .wd2-ov .wd2-cp > div { gap: 6px; } html.wd2-mob2 body:not(.is-desk) .wd2-ov .wd2-cp > .b { flex-direction: row; }
+html.wd2-mob2 body:not(.is-desk) .wd2-ov .wd2-cp i { border-radius: 6px; }
+
+/* v35–v37 (WD2_MOBL, дирижёр 11.11): телефон — баны и пики связаны с командой и ходом; баны таймера сверху прячем, они в слое */
+html.wd2-mobl body:not(.is-desk) .c9-top { grid-template-columns: 1fr; grid-template-areas: "t"; } html.wd2-mobl body:not(.is-desk) .c9-b { display: none; }
+.wd2-ovm .m-bn i, .wd2-ovm .m-pk i, .wd2-ovm .m-c i, .wd2-ovm .m-mv i { display: block; background: #ffffff0a center/cover; box-shadow: inset 0 0 0 1px #ffffff12; }
+.wd2-ovm .m-bn i, .wd2-ovm .m-mv.n i { border-radius: 2px; filter: grayscale(1) brightness(.6); }
+.wd2-ovm i.is-now { box-shadow: none; outline: 1px dashed #ffffff99; outline-offset: -1px; filter: none; animation: wd2-p 1.2s ease-in-out infinite; }
+.wd2-ovm .m-h { display: flex; align-items: center; gap: 8px; min-width: 0; } .wd2-ovm .m-h img { width: 20px; height: 20px; object-fit: contain; }
+.wd2-ovm .m-h b { font: 600 14px/18px var(--w-font, system-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wd2-ovm .wd2-ov__in { gap: 16px; }
+/* team — команда блоком: лого, название, баны мелко справа; под ними — её пики */
+.wd2-ovm--team .m-tm { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "h bn" "pk pk"; align-items: center; gap: 8px; }
+.wd2-ovm--team .m-tm.b { grid-template-areas: "pk pk" "h bn"; }
+.wd2-ovm--team .m-h { grid-area: h; } .wd2-ovm--team .m-bn { grid-area: bn; display: flex; gap: 2px; } .wd2-ovm--team .m-pk { grid-area: pk; display: flex; gap: 6px; }
+.wd2-ovm--team .m-bn i { width: 20px; height: 12px; } .wd2-ovm--team .m-pk i { flex: 1; aspect-ratio: 16 / 9; border-radius: 6px; }
+/* cols — две колонки, как в Доте: пики полосами по порядку, баны сеткой под ними; посередине — черта */
+.wd2-ovm--cols .m-cols { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); gap: 12px; }
+.wd2-ovm--cols .m-cl { background: var(--w-border, #ffffff14); }
+.wd2-ovm--cols .m-c { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.wd2-ovm--cols .m-c p { display: flex; align-items: center; gap: 8px; margin: 0; } .wd2-ovm--cols .m-c.b p { flex-direction: row-reverse; }
+.wd2-ovm--cols .m-c p small { width: 8px; font: 500 11px/1 'JetBrains Mono', ui-monospace, monospace; color: var(--w-muted-fg, #71717a); text-align: center; }
+.wd2-ovm--cols .m-c p i { flex: 1; height: 30px; border-radius: 4px; background-position: center 30%; }
+.wd2-ovm--cols .m-bn { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-top: 6px; } .wd2-ovm--cols .m-bn i { aspect-ratio: 16 / 9; }
+/* line — ход драфта лентой: сверху одна команда, снизу другая, по порядку; лента едет к текущему ходу */
+.wd2-ovm--line .m-ln { position: relative; padding-left: 28px; }
+.wd2-ovm--line .m-ln__lg { position: absolute; left: 0; display: grid; place-items: center; width: 22px; } .wd2-ovm--line .m-ln__lg img { width: 20px; height: 20px; object-fit: contain; }
+.wd2-ovm--line .m-ln__lg.a { top: 8px; } .wd2-ovm--line .m-ln__lg.b { top: 52px; }
+.wd2-ovm--line .m-ln__s { position: relative; display: grid; grid-template-rows: 36px 36px; grid-auto-columns: auto; column-gap: 3px; row-gap: 8px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); padding: 0 16px; }
+.wd2-ovm--line .m-ln__s::-webkit-scrollbar { display: none; }
+.wd2-ovm--line .m-mv { position: relative; z-index: 1; } .wd2-ovm--line .m-mv.a { grid-row: 1; align-self: end; } .wd2-ovm--line .m-mv.b { grid-row: 2; align-self: start; }
+.wd2-ovm--line .m-mv.p i { width: 56px; height: 32px; border-radius: 4px; } .wd2-ovm--line .m-mv.n i { width: 28px; height: 16px; }
+.wd2-ovm--line .m-ln__x { grid-row: 1 / 3; grid-column: 1 / 25; align-self: center; height: 1px; background: var(--w-border, #ffffff1f); }
+/* v38 (WD2_MBN): баны команды — сеткой на ~45% ширины, плитка растёт с экраном (телефон ≈ 22 px, планшет ≈ 45 px), пики — как были */
+html.wd2-mbn .wd2-ovm--team .m-bn { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; width: min(45vw, 360px); }
+html.wd2-mbn .wd2-ovm--team .m-bn i { width: auto; height: auto; aspect-ratio: 16 / 9; border-radius: 3px; }
+html.wd2-mbn .wd2-ovm--team .m-h b { font-size: clamp(14px, 2.2vw, 18px); line-height: 1.3; } html.wd2-mbn .wd2-ovm--team .m-h img { width: clamp(20px, 3vw, 28px); height: clamp(20px, 3vw, 28px); }
+
+/* v39 (WD2_ALLV + WD2_MOBL = compact, дирижёр 11.11): одна компактная раскладка на компьютере, планшете и телефоне — строка на команду: лого · пики · баны мельче; между строками — полоса шанса. Не шире 760 px, по центру */
+html.wd2-allv .c9-b { display: none; } html.wd2-allv .c9-top { grid-template-columns: 1fr; grid-template-areas: "t"; justify-items: center; } html.wd2-allv .c9-t { grid-area: t; }
+.wd2-ovm--compact .wd2-ov__in { left: 0; right: 0; width: min(760px, calc(100% - 24px)); margin: 0 auto; gap: 14px; container-type: inline-size; }
+.wd2-ovm--compact .m-row { display: grid; grid-template-columns: 28px minmax(0, 5fr) minmax(0, 2.4fr); grid-template-areas: "lg pk bn"; align-items: center; gap: 12px; }
+.wd2-ovm--compact .m-lg { grid-area: lg; display: grid; place-items: center; } .wd2-ovm--compact .m-lg img { width: 24px; height: 24px; object-fit: contain; }
+.wd2-ovm--compact .m-pk { grid-area: pk; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } .wd2-ovm--compact .m-pk i { aspect-ratio: 16 / 9; border-radius: 5px; }
+.wd2-ovm--compact .m-bn { grid-area: bn; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; } .wd2-ovm--compact .m-bn i { aspect-ratio: 16 / 9; border-radius: 3px; }
+.wd2-ovm--compact .wd2-tug2 .wd2-tug__r img, .wd2-ovm--compact .wd2-tug2 .wd2-tug__r em { display: none; }
+.wd2-ovm--compact .wd2-tug2 { gap: 6px; padding-left: 40px; } .wd2-ovm--compact .wd2-tug2 .wd2-tug__r b { font-size: 20px; }
+html.wd2-nogrow .wd2-ovm--compact .wd2-tug2.is-fin .wd2-tug__r b { font-size: 20px; }
+/* узко (телефон): баны — под пиками, справа, плитка крупнее */
+@container (max-width: 520px) {
+  .wd2-ovm--compact .m-row { grid-template-columns: 24px minmax(0, 1fr); grid-template-areas: "lg pk" ". bn"; row-gap: 6px; gap: 6px 8px; }
+  .wd2-ovm--compact .m-bn { width: 62%; justify-self: end; gap: 2px; }
+  .wd2-ovm--compact .wd2-tug2 { padding-left: 32px; } .wd2-ovm--compact .wd2-tug2 .wd2-tug__r b { font-size: 18px; }
+}
+
+/* v40–v42 (WD2_ALLV + WD2_MOBL = mirror | card | cm, дирижёр 11.11: «на мобилке пики и баны на всю ширину, на десктопе — аккуратно, как у всех; несколько версий») */
+.wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) .wd2-ov__in { left: 0; right: 0; margin: 0 auto; width: min(960px, calc(100% - 24px)); container-type: inline-size; }
+.wd2-ovm .m-dt .m-hd { display: flex; align-items: center; gap: 8px; min-width: 0; } .wd2-ovm .m-dt .m-hd img { width: 22px; height: 22px; object-fit: contain; }
+.wd2-ovm .m-dt .m-hd b { font: 600 14px/18px var(--w-font, system-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wd2-ovm .m-dt .m-pk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } .wd2-ovm .m-dt .m-pk i { aspect-ratio: 16 / 9; border-radius: 5px; }
+.wd2-ovm .m-dt .m-bn { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; } .wd2-ovm .m-dt .m-bn i { aspect-ratio: 16 / 9; border-radius: 3px; }
+.wd2-ovm .m-dt .m-lb { display: none; font: 500 12px/16px var(--w-font, system-ui); color: var(--w-muted-fg, #a1a1aa); text-align: center; }
+.wd2-ovm .m-dt .wd2-tug2 .wd2-tug__r img, .wd2-ovm .m-dt .wd2-tug2 .wd2-tug__r em { display: none; }
+.wd2-ovm .m-dt .wd2-tug2 .wd2-tug__r b, html.wd2-nogrow .wd2-ovm .m-dt .wd2-tug2.is-fin .wd2-tug__r b { font-size: 22px; }
+/* v40 mirror — как в самой Доте: две половины зеркально, у каждой — название, пики, баны мельче под ними; полоса шанса под обеими */
+.wd2-ovm--mirror .m-dt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "a b" "mid mid"; gap: 16px 40px; }
+.wd2-ovm--mirror .m-t { display: flex; flex-direction: column; gap: 8px; } .wd2-ovm--mirror .m-t.a { grid-area: a; } .wd2-ovm--mirror .m-t.b { grid-area: b; align-items: flex-end; }
+.wd2-ovm--mirror .m-t.b .m-hd { flex-direction: row-reverse; } .wd2-ovm--mirror .m-t .m-pk { width: 100%; } .wd2-ovm--mirror .m-t.b .m-pk { direction: rtl; }
+.wd2-ovm--mirror .m-t .m-bn { width: 72%; } .wd2-ovm--mirror .m-t.b .m-bn { direction: rtl; }
+.wd2-ovm--mirror .m-mid { grid-area: mid; }
+/* v41 card — карточкой, как на HLTV / Liquipedia: шапка с командами, строка «пики» и строка «баны» — слева одна команда, справа другая; снизу полоса шанса */
+.wd2-ovm--card .wd2-ov__in { width: min(840px, calc(100% - 24px)); }
+.wd2-ovm--card .m-dt { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); grid-template-areas: "ha . hb" "pa lp pb" "na ln nb" "mid mid mid"; align-items: center; gap: 12px 16px; padding: 16px; border-radius: 12px; background: var(--w-card, #0f0f11); box-shadow: inset 0 0 0 1px var(--w-border, #ffffff14); }
+.wd2-ovm--card .m-t { display: contents; } .wd2-ovm.wd2-ovm--card .m-dt .m-lb { display: block; } .wd2-ovm--card .m-lb.p { grid-area: lp; } .wd2-ovm--card .m-lb.n { grid-area: ln; }
+.wd2-ovm--card .m-hd.a { grid-area: ha; } .wd2-ovm--card .m-hd.b { grid-area: hb; flex-direction: row-reverse; }
+.wd2-ovm--card .m-pk.a { grid-area: pa; } .wd2-ovm--card .m-pk.b { grid-area: pb; direction: rtl; }
+.wd2-ovm--card .m-bn.a { grid-area: na; } .wd2-ovm--card .m-bn.b { grid-area: nb; direction: rtl; }
+.wd2-ovm--card .m-mid { grid-area: mid; padding-top: 8px; border-top: 1px solid var(--w-border, #ffffff14); }
+/* v42 cm — одной полосой: пики команд от центра к краям, шанс крупно посередине; баны строкой под пиками; без названий — лого у пиков */
+.wd2-ovm--cm .m-dt { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); grid-template-areas: "pa mid pb" "na mid nb"; align-items: center; gap: 8px 16px; }
+.wd2-ovm--cm .m-t { display: contents; } .wd2-ovm.wd2-ovm--cm .m-dt .m-hd { display: none; }
+.wd2-ovm--cm .m-pk.a { grid-area: pa; } .wd2-ovm--cm .m-pk.b { grid-area: pb; direction: rtl; } .wd2-ovm--cm .m-bn.a { grid-area: na; width: 72%; justify-self: end; direction: rtl; } .wd2-ovm--cm .m-bn.b { grid-area: nb; width: 72%; }
+.wd2-ovm--cm .m-pk.a { direction: rtl; } .wd2-ovm--cm .m-pk.b { direction: ltr; } .wd2-ovm--cm .m-bn.a { direction: rtl; } .wd2-ovm--cm .m-bn.b { direction: ltr; }
+.wd2-ovm--cm .m-mid { grid-area: mid; } .wd2-ovm--cm .m-mid .wd2-tug2 { gap: 8px; } .wd2-ovm--cm .m-mid .wd2-tug__r { display: flex; justify-content: space-between; }
+.wd2-ovm--cm .m-mid .wd2-tug__l { display: none; } .wd2-ovm--cm .m-mid .wd2-tug2 .wd2-tug__r b { font-size: 20px; }
+/* телефон (узко) — во всех трёх: команда блоком сверху вниз, пики и баны на всю ширину; полоса шанса между командами */
+@container (max-width: 560px) {
+  .wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) .m-dt { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 0; background: none; box-shadow: none; }
+  .wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) .m-t { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+  .wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) .m-t.b { order: 3; } .wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) .m-mid { order: 2; padding: 0; border: 0; }
+  .wd2-ovm.wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) .m-dt .m-hd { display: flex; flex-direction: row; } .wd2-ovm.wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) .m-dt .m-lb { display: none; }
+  .wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) :is(.m-pk, .m-bn) { width: 100%; direction: ltr; justify-self: stretch; }
+  .wd2-ovm:is(.wd2-ovm--mirror, .wd2-ovm--card, .wd2-ovm--cm) .m-mid .wd2-tug__l { display: block; }
+}
