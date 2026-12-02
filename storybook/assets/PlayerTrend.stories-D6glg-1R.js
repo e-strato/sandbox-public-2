@@ -1,0 +1,7 @@
+import{j as o}from"./iframe-BXr4R8OR.js";import{a as s}from"./data-D0bXEz7H.js";import{P as a}from"./PlayerTrend-Bf_2h2qE.js";import"./preload-helper-PPVm8Dsz.js";import"./db-C0JPCiI4.js";import"./index-CdqiQb1C.js";import"./Widget-CyBvPwfy.js";import"./Icon-DlGiVyf9.js";import"./Segment-CAo6lrVF.js";import"./HeroIcon-CiopJdRx.js";import"./Position-C2PXXSRf.js";import"./TeamLogo-JtovpRPA.js";import"./Button-DPw_3G_3.js";const g={title:"Движок/Игрок/Динамика/PlayerTrend v2",component:a,tags:["concept"],parameters:{layout:"fullscreen",docs:{description:{component:"Страница игрока движка (концепт) — «Динамика» v2: колонки снизу вверх — высота как сыграл, цвет исход; навёл — карточка карты с «Открыть матч» (лаба player-trend v11). Стоит на странице игрока v1."}}},decorators:[t=>o.jsx("div",{className:"eng-surface",style:{padding:20,width:1016},children:o.jsx(t,{})})]},r={name:"Про · Yatoro",render:()=>o.jsx(a,{p:s("pro")})},e={name:"Паблик · Rasmus_=",render:()=>o.jsx(a,{p:s("pub")})};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
+  name: 'Про · Yatoro',
+  render: () => <PlayerTrend p={player('pro')} />
+}`,...r.parameters?.docs?.source}}};e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:`{
+  name: 'Паблик · Rasmus_=',
+  render: () => <PlayerTrend p={player('pub')} />
+}`,...e.parameters?.docs?.source}}};const v=["Pro","Pub"];export{r as Pro,e as Pub,v as __namedExportsOrder,g as default};

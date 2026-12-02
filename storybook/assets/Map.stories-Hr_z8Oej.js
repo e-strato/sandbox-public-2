@@ -1,0 +1,78 @@
+import{j as u}from"./iframe-BXr4R8OR.js";import{c as f,s as M}from"./storyArgs-Dip-X86f.js";import{s as S}from"./WidgetStatus-DkX4K8c_.js";import{M as L}from"./Map-C40UvVG_.js";import"./preload-helper-PPVm8Dsz.js";import"./index-CdqiQb1C.js";import"./Button-DPw_3G_3.js";import"./Icon-DlGiVyf9.js";import"./EmptyState-CPUy90oF.js";import"./Skeleton-DCpLQ7bR.js";import"./gold-CdVhnuz9.js";import"./series-CrguINYq.js";import"./db-C0JPCiI4.js";import"./clock-DHiG_Zg6.js";import"./MapGraph-B-_eZe6M.js";import"./lanes-DYuKr0MP.js";import"./refs-jDo2IhOK.js";import"./format-foynSphd.js";import"./MapTeams-BMLpNa0I.js";import"./TeamLogo-JtovpRPA.js";import"./HeroIcon-CiopJdRx.js";import"./Position-C2PXXSRf.js";import"./Kda-DZoZlOOw.js";import"./LaneTag-BjnPpzYK.js";import"./teams-C-4QFYS7.js";import"./MapDraft-ldBDs1ze.js";import"./draft-Kus-SfZh.js";const U={title:"Сайт/Матч/Карта/Map v1",component:L,parameters:{layout:"fullscreen",docs:{description:{component:"Вкладка карты целиком — как главная колонка страницы матча в окне 1440 × 900: 1040 × 766 (под шапкой)"}}},decorators:[v=>u.jsx("div",{style:{width:1040},children:u.jsx(v,{})})],args:{height:766},argTypes:{state:M(["draft","pre","live12","live","post"]),map:{control:"number",description:"Номер карты серии (1…N, как вкладка шапки). Не задан — карта состояния; другая — сыгранная: полный ряд, без live"},case:f,height:{control:"number",description:"Высота вкладки, px. Не задана — до низа окна (−16), как в лабе"},glide:{control:"boolean",description:"Live: время идёт (×6, как в лабе). false — стоит (для сверки и снимков)"},defaultMoment:{control:"number",description:"Для историй: момент наведения при открытии"},...S}},t={args:{state:"draft"}},o={name:"Пики готовы",args:{state:"pre"}},n={name:"Первые 12′",args:{state:"live12"}},p={args:{state:"live"}},c={args:{state:"post"}},e={name:"Наведение на момент",args:{state:"live",glide:!1,defaultMoment:1029}},r={name:"Live · Map 1",args:{state:"live",map:1}},i={name:"Live · Map 2",args:{state:"live",map:2}},m={name:"После · Map 1",args:{state:"post",map:1}},a={name:"Нет данных",args:{state:"live",case:"nodata",glide:!1}},d={name:"Нет данных · Первые 12′",args:{state:"live12",case:"nodata",glide:!1}},s={name:"Нет данных и трансляции",args:{state:"live",case:"offline"}},l={args:{state:"live",status:"loading"}},g={args:{state:"live",status:"error"}};t.parameters={...t.parameters,docs:{...t.parameters?.docs,source:{originalSource:`{
+  args: {
+    state: 'draft'
+  }
+}`,...t.parameters?.docs?.source}}};o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  name: 'Пики готовы',
+  args: {
+    state: 'pre'
+  }
+}`,...o.parameters?.docs?.source}}};n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:`{
+  name: 'Первые 12′',
+  args: {
+    state: 'live12'
+  }
+}`,...n.parameters?.docs?.source}}};p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: {
+    state: 'live'
+  }
+}`,...p.parameters?.docs?.source}}};c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  args: {
+    state: 'post'
+  }
+}`,...c.parameters?.docs?.source}}};e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:`{
+  name: 'Наведение на момент',
+  args: {
+    state: 'live',
+    glide: false,
+    defaultMoment: 1029
+  }
+}`,...e.parameters?.docs?.source},description:{story:"Наведение на график 17:09 — нижний блок показывает этот момент",...e.parameters?.docs?.description}}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
+  name: 'Live · Map 1',
+  args: {
+    state: 'live',
+    map: 1
+  }
+}`,...r.parameters?.docs?.source},description:{story:"Клик по «Map 1» в шапке во время live — график сыгранной карты 1: полный ряд, без live",...r.parameters?.docs?.description}}};i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+  name: 'Live · Map 2',
+  args: {
+    state: 'live',
+    map: 2
+  }
+}`,...i.parameters?.docs?.source}}};m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  name: 'После · Map 1',
+  args: {
+    state: 'post',
+    map: 1
+  }
+}`,...m.parameters?.docs?.source}}};a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
+  name: 'Нет данных',
+  args: {
+    state: 'live',
+    case: 'nodata',
+    glide: false
+  }
+}`,...a.parameters?.docs?.source},description:{story:"Особый случай «Нет данных»: плашка сверху, вместо графика — «Нет данных о золоте — карта идёт»; высота по содержимому",...a.parameters?.docs?.description}}};d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  name: 'Нет данных · Первые 12′',
+  args: {
+    state: 'live12',
+    case: 'nodata',
+    glide: false
+  }
+}`,...d.parameters?.docs?.source}}};s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  name: 'Нет данных и трансляции',
+  args: {
+    state: 'live',
+    case: 'offline'
+  }
+}`,...s.parameters?.docs?.source},description:{story:"Особый случай «Нет данных и трансляции»: только счёт по картам",...s.parameters?.docs?.description}}};l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: {
+    state: 'live',
+    status: 'loading'
+  }
+}`,...l.parameters?.docs?.source}}};g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  args: {
+    state: 'live',
+    status: 'error'
+  }
+}`,...g.parameters?.docs?.source}}};const V=["Драфт","ПикиГотовы","Первые12","Live","После","НаведениеНаМомент","LiveMap1","LiveMap2","ПослеMap1","НетДанных","НетДанных12","НетТрансляции","Загрузка","Ошибка"];export{p as Live,r as LiveMap1,i as LiveMap2,V as __namedExportsOrder,U as default,t as Драфт,l as Загрузка,e as НаведениеНаМомент,a as НетДанных,d as НетДанных12,s as НетТрансляции,g as Ошибка,n as Первые12,o as ПикиГотовы,c as После,m as ПослеMap1};
