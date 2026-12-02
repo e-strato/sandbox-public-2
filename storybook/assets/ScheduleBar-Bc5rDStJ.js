@@ -1,1 +1,0 @@
-import"./iframe-BXr4R8OR.js";import"./Segment-CAo6lrVF.js";import{t as o}from"./index-CdqiQb1C.js";import"./GameIcon-DXYvYhb7.js";import"./TourCards-CG4flzyc.js";import"./data-Cw_gbHJx.js";const p={live:o("schedule:tabs.live"),soon:o("schedule:tabs.soon"),done:o("schedule:tabs.done")};export{p as T};
