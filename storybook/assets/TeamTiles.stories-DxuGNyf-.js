@@ -1,0 +1,7 @@
+import{j as t}from"./iframe-BPJjqHQj.js";import{b as i}from"./data-Bwdh9Fq4.js";import{T as a}from"./TeamTiles-CF2zFPSr.js";import"./preload-helper-PPVm8Dsz.js";import"./db-C0JPCiI4.js";import"./index-Bzw9eapr.js";import"./HeroIcon-CeEMPqFV.js";import"./Position-Btpg_YOy.js";import"./EntityTag-DXjjjIuC.js";import"./Avatar-TOVF9drM.js";import"./Icon-jerTkkgW.js";import"./Ring-B5WauSxF.js";/* empty css             */const S={title:"Движок/Команда/Плитки/TeamTiles v1",component:a,tags:["concept"],parameters:{layout:"fullscreen",docs:{description:{component:"Страница команды движка (концепт) — «Плитки». Стоит на странице команды v1. Команды — TI 2026 из базы."}}},decorators:[m=>t.jsx("div",{className:"eng-surface",style:{padding:20,width:1040},children:t.jsx(m,{})})]},e={name:"Team Spirit · идёт матч",render:()=>t.jsx(a,{t:i("team-spirit")})},r={name:"Team Liquid",render:()=>t.jsx(a,{t:i("team-liquid")})};e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:`{
+  name: 'Team Spirit · идёт матч',
+  render: () => <TeamTiles t={team('team-spirit')} />
+}`,...e.parameters?.docs?.source}}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
+  name: 'Team Liquid',
+  render: () => <TeamTiles t={team('team-liquid')} />
+}`,...r.parameters?.docs?.source}}};const g=["Spirit","Liquid"];export{r as Liquid,e as Spirit,g as __namedExportsOrder,S as default};

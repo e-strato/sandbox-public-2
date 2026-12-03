@@ -1,0 +1,5 @@
+import{j as e}from"./iframe-BPJjqHQj.js";import{T as o}from"./Transfers-CXKBELX8.js";/* empty css                */import"./preload-helper-PPVm8Dsz.js";import"./index-Bzw9eapr.js";import"./Widget-DLQeT7vS.js";import"./Icon-jerTkkgW.js";import"./Button-Dtz-7sqW.js";import"./EntityTag-DXjjjIuC.js";import"./Avatar-TOVF9drM.js";import"./db-C0JPCiI4.js";const g={title:"Движок/Общие/Трансферы/Transfers v2",component:o,decorators:[t=>e.jsx("div",{className:"eng-surface",style:{width:320},children:e.jsx(t,{})})],parameters:{docs:{description:{component:"Трансферы движка v2 — правая колонка 320: переход стрелкой цветом, строки без подсветки (лаба transfers-arrow v2, задача 133-12). Страницы: список турниров (все), команда (её переходы)."}}}},r={},s={args:{team:"team-spirit"}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:"{}",...r.parameters?.docs?.source}}};s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  args: {
+    team: 'team-spirit'
+  }
+}`,...s.parameters?.docs?.source}}};const j=["Все","Команда"];export{j as __namedExportsOrder,g as default,r as Все,s as Команда};
