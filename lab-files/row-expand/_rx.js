@@ -7,7 +7,7 @@
   const РОВНО = document.body.dataset.ic === 'even' // v5: три иконки одного размера, шеврон — тоже иконка (поворачивается)
   const С_ЛОГО = ['aur', 'bb', 'ts', 'tun', 'flc', 'tl', 'gg', 'pv'] // у остальных на сайте нет картинки — плашка с кодом, как в Match Center
   const лого = (id, sm) => С_ЛОГО.includes(id)
-    ? `<img class="mx-lg${sm ? ' sm' : ''}" src="/sandbox-public-2/site/img/teams/${id}.png" alt="" />`
+    ? `<img class="mx-lg${sm ? ' sm' : ''}" src="/sandbox2/site/img/teams/${id}.png" alt="" />`
     : `<span class="mx-lg mx-lg--mono${sm ? ' sm' : ''}">${id.toUpperCase()}</span>`
   const точки = s => `<span class="mx-form">${[...s].map(c => `<i class="${c === 'W' ? 'w' : 'l'}"></i>`).join('')}</span>`
   const ИК = {
@@ -22,7 +22,7 @@
   const ЗОЛОТО = [0, 3, 5, 2, -4, -6, -3, 2, 6, 9, 7, 11, 14, 10, 16, 19, 15, 21, 24, 20, 26, 30]
   const золото = () => `<div class="rx-gold">${ЗОЛОТО.map(v => `<i class="${v >= 0 ? 'up' : 'dn'}" style="--h:${Math.abs(v) * 3}%"></i>`).join('')}</div>`
   const карты = l => `<div class="rx-maps">${l.map(([s, v, c]) => `<span class="${c || ''}"><small>${s}</small>${v}</span>`).join('')}</div>`
-  const игрок = (img, имя, kda) => `<div class="rx-pl">${img ? `<img src="/sandbox-public-2/site/img/players/${img}.webp" alt="" />` : '<i></i>'}<span><b>${имя}</b><small>${kda}</small></span></div>`
+  const игрок = (img, имя, kda) => `<div class="rx-pl">${img ? `<img src="/sandbox2/site/img/players/${img}.webp" alt="" />` : '<i></i>'}<span><b>${имя}</b><small>${kda}</small></span></div>`
   const шанс = (p, кто) => `<p class="rx-sp"><b>${p}%</b><span>${кто}</span><b>${100 - p}%</b></p><div class="rx-bar"><i style="--p:${p}%"></i></div>`
 
   // Матчи: строка (как на сайте) + раскрытие по состоянию — ячейки, кнопки и тонкая полоса v4

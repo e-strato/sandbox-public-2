@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..900;1,400..900&family=Archivo:wdth,wght@62..125,700..900&display=swap" />
-<link rel="stylesheet" href="/sandbox-public-2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
+<link rel="stylesheet" href="/sandbox2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
 <style>
 /* Онбординг с нуля в стиле главной сайта (дирижёр 29.09): модалка поверх настоящей главной (iframe, размыта).
    Шаги: 1 Любимая команда (логотипы) → 2 Стартовый сундук (3D со страницы «Сундук», ?embed) → 3 Пятёрка (карты F, автосборка)
@@ -116,7 +116,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
 <body>
 <div class="lab-wrap">
   <div class="ob" data-ob>
-    <iframe class="ob__home" src="/sandbox-public-2/site/index.html" title="Главная сайта" tabindex="-1" aria-hidden="true"></iframe>
+    <iframe class="ob__home" src="/sandbox2/site/index.html" title="Главная сайта" tabindex="-1" aria-hidden="true"></iframe>
     <div class="ob__veil">
       <div class="card card--ui ob__m" role="dialog" aria-modal="true" aria-label="Первый вход">
         <div class="ob__top"><div class="ob__dots" data-dots></div><span class="ob__n" data-n></span><button class="ob__skip" type="button" data-skip>Пропустить</button></div>
@@ -159,7 +159,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
               <div class="ob-match__mid"><b>1 : 0</b><small>Карта 2 · live</small></div>
               <div><i class="team-logo team-logo--lg t-tun is-logo" title="Tundra Esports">TUN</i>Tundra Esports</div>
             </div>
-            <div class="ob-q"><i class="avatar" style="--img: url(/sandbox-public-2/site/img/players/pure.webp)"></i><p>Pure наберёт больше <b>8.5 фэнтези-очков</b> за карту?<small>Средний за 10 карт — 9.1</small></p></div>
+            <div class="ob-q"><i class="avatar" style="--img: url(/sandbox2/site/img/players/pure.webp)"></i><p>Pure наберёт больше <b>8.5 фэнтези-очков</b> за карту?<small>Средний за 10 карт — 9.1</small></p></div>
             <div class="ob-ml" data-ml>
               <button class="btn btn--quiet" type="button" aria-pressed="false">▲ Больше <em>62%</em></button>
               <button class="btn btn--quiet" type="button" aria-pressed="false">▼ Меньше <em>38%</em></button>
@@ -209,11 +209,11 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
   const RU = { base: 'Base', holo: 'Holo', prism: 'Prism', legend: 'Legend' }
   // Карта F — разметка компонента сайта (blocks/shared/card-f.html)
   const картаF = (id, cls = '') => { const p = ИГРОКИ[id]
-    const ph = p.фото ? `<img class="player-card__ph" src="/sandbox-public-2/site/img/players/${p.фото}.webp" alt="${p.ник}" />` : '<span class="player-card__ph player-card__ph--none"></span>'
-    const pop = p.фото ? `<img class="player-card__ph player-card__ph--pop" src="/sandbox-public-2/site/img/players/${p.фото}.webp" alt="" aria-hidden="true" />` : ''
+    const ph = p.фото ? `<img class="player-card__ph" src="/sandbox2/site/img/players/${p.фото}.webp" alt="${p.ник}" />` : '<span class="player-card__ph player-card__ph--none"></span>'
+    const pop = p.фото ? `<img class="player-card__ph player-card__ph--pop" src="/sandbox2/site/img/players/${p.фото}.webp" alt="" aria-hidden="true" />` : ''
     return `<div data-tilt class="player-card player-card--f player-card--${p.tier} player-card--${p.r} ${cls}"><div class="player-card__in"><div class="player-card__body"></div>
       <div class="player-card__f-art"><i class="player-card__shine"></i><i class="player-card__spark"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="player-card__big">${p.ovr}</span>${ph}</div>${pop}
-      <div class="player-card__f-info"><b class="player-card__rarity">${RU[p.r]}</b><div class="player-card__f-ic">${p.герои.map((h, i) => `<span${i === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox-public-2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
+      <div class="player-card__f-info"><b class="player-card__rarity">${RU[p.r]}</b><div class="player-card__f-ic">${p.герои.map((h, i) => `<span${i === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
       <div class="player-card__f-team"><i class="player-card__flag player-card__flag--${p.флаг}"></i><span>${p.тег} · <b>POS ${p.pos}</b></span></div></div>
       <div class="player-card__f-strip"><b class="player-card__f-nick">${p.ник}</b><span class="player-card__ovr"><b>${p.ovr}</b><small>OVR</small></span></div><i class="player-card__glare"></i></div></div>` }
 
@@ -226,7 +226,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
     $$('[data-step]').forEach((s) => { s.hidden = +s.dataset.step !== n })
     $$('[data-dots] i').forEach((d, i) => d.classList.toggle('is-on', i < n))
     $('[data-n]').textContent = `${n} из ${ШАГОВ}`
-    if (n === 2 && !$('[data-chest]').src) $('[data-chest]').src = '/sandbox-public-2/site/chest.html?form=chest&type=legend&embed'
+    if (n === 2 && !$('[data-chest]').src) $('[data-chest]').src = '/sandbox2/site/chest.html?form=chest&type=legend&embed'
   }
   ob.addEventListener('click', (e) => { if (e.target.closest('[data-next]')) go(шаг + 1) })
   $('[data-skip]').addEventListener('click', () => ob.classList.add('is-done'))
@@ -251,7 +251,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
   // 4 · Герой
   $('[data-hero-card]').outerHTML = картаF('9class')
   const ГЕРОИ = [['tusk', 'Tusk', '24 % карт · мета-пик', 5], ['rubick', 'Rubick', '19 % карт', 12], ['hoodwink', 'Hoodwink', '12 % карт · редкий пик', 25]]
-  $('[data-heroes]').innerHTML = ГЕРОИ.map(([id, n, d, b]) => `<button class="ob-h" type="button" role="radio" aria-checked="false"><img src="/sandbox-public-2/site/img/heroes/${id}.webp" alt="" /><span><b>${n}</b><small>${d}</small></span><em>+${b}%</em></button>`).join('')
+  $('[data-heroes]').innerHTML = ГЕРОИ.map(([id, n, d, b]) => `<button class="ob-h" type="button" role="radio" aria-checked="false"><img src="/sandbox2/site/img/heroes/${id}.webp" alt="" /><span><b>${n}</b><small>${d}</small></span><em>+${b}%</em></button>`).join('')
   $('[data-heroes]').addEventListener('click', (e) => { const b = e.target.closest('.ob-h'); if (!b) return
     $$('.ob-h').forEach((x) => x.setAttribute('aria-checked', String(x === b))); $('[data-step="4"] [data-next]').disabled = false })
 
@@ -264,7 +264,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
 
   // Наклон и блик карт — кодом сайта (app.js подключаем после отрисовки; повторно — только для новых карт)
   function tilt() { $$('.player-card[data-tilt]:not([data-t-on])').forEach((c) => { c.dataset.tOn = ''; window.tilt?.(c) }) }
-  const s = document.createElement('script'); s.src = '/sandbox-public-2/site/app.js'; s.onload = () => $$('.player-card[data-tilt]').forEach((c) => { c.dataset.tOn = '' }); document.body.append(s)
+  const s = document.createElement('script'); s.src = '/sandbox2/site/app.js'; s.onload = () => $$('.player-card[data-tilt]').forEach((c) => { c.dataset.tOn = '' }); document.body.append(s)
 
   // Кадр раскадровки: сразу нужный шаг с заполненным выбором
   const n = +КАДР || 1

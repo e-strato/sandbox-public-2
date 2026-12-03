@@ -44,11 +44,11 @@
     серия: (п) => `#${п.номер} / ${ТИРАЖ}`,
     команда: (п) => КОМАНДЫ[п.команда],
     флаг: (п) => (п.флаг ? `<i class="flag flag--${п.флаг}" aria-label="${п.флаг.toUpperCase()}"></i>` : ''),
-    лого: (п, кл = '') => `<img class="logo ${кл}" src="/sandbox-public-2/site/img/teams/${п.команда}.png" alt="${КОМАНДЫ[п.команда]}" />`,
+    лого: (п, кл = '') => `<img class="logo ${кл}" src="/sandbox2/site/img/teams/${п.команда}.png" alt="${КОМАНДЫ[п.команда]}" />`,
     // Логотип команды маской: силуэт логотипа, залитый тем, что задаст вариант (фон карты — брендируемый)
-    маска: (п, кл = '', l = 2) => `<i class="logo-mask ${кл}" data-l="${l}" style="--logo: url('/sandbox-public-2/site/img/teams/${п.команда}.png')"></i>`,
-    герой: (г, кл = '') => `<img class="hero-ic ${кл}" src="/sandbox-public-2/site/img/heroes/${г[0]}.webp" alt="${г[1]}" loading="lazy" />`,
-    фото: (п, кл = '', l = 5) => `<img class="ph ${кл}${п.фото ? '' : ' ph--sil'}" data-l="${l}" src="/sandbox-public-2/site/img/players/${п.фото || '_silhouette.png'}" alt="${п.ник}" />`,
+    маска: (п, кл = '', l = 2) => `<i class="logo-mask ${кл}" data-l="${l}" style="--logo: url('/sandbox2/site/img/teams/${п.команда}.png')"></i>`,
+    герой: (г, кл = '') => `<img class="hero-ic ${кл}" src="/sandbox2/site/img/heroes/${г[0]}.webp" alt="${г[1]}" loading="lazy" />`,
+    фото: (п, кл = '', l = 5) => `<img class="ph ${кл}${п.фото ? '' : ' ph--sil'}" data-l="${l}" src="/sandbox2/site/img/players/${п.фото || '_silhouette.png'}" alt="${п.ник}" />`,
     // Контур формы «один скос справа снизу» (.kc-cut): svg — обводка идёт и по скосу. Сетка 220×308 = карта в десятых em
     контур: (кл = '') => `<svg class="cut-frame ${кл}" data-l="3" viewBox="0 0 220 308" preserveAspectRatio="none" aria-hidden="true">
   <path class="out" d="M10,1 H210 A9,9 0 0 1 219,10 V277 L189,307 H10 A9,9 0 0 1 1,298 V10 A9,9 0 0 1 10,1 Z" />

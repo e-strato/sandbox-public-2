@@ -7,7 +7,7 @@
 (() => {
   const D = window.MVP_DATA
   const FACES = ['33', 'ame', 'batyuk', 'davai', 'insania', 'larl', 'malr1ne', 'mira', 'nightfall', 'pure', 'quinn', 'rue', 'saksa', 'satanic', 'skiter', 'sumail', 'topson', 'wisper', 'wits', 'yatoro', 'yuma', 'yuragi']
-  const face = p => FACES.includes(p.nick.toLowerCase()) ? (window.IMGR || (x => x))(`${window.MVP2_BASE || ''}faces/${p.nick.toLowerCase()}.webp`) : '/sandbox-public-2/site/img/players/_silhouette.png' // нет фото — силуэт (решение 12)
+  const face = p => FACES.includes(p.nick.toLowerCase()) ? (window.IMGR || (x => x))(`${window.MVP2_BASE || ''}faces/${p.nick.toLowerCase()}.webp`) : '/sandbox2/site/img/players/_silhouette.png' // нет фото — силуэт (решение 12)
   const nb = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') // неразрывный пробел — цена не ломается
   const price = p => Math.round(p.month.pts * 1.25 / 10) * 10
   const MINE = ['Malr1ne', 'Yatoro'] // экран «В фэнтези» — как в _mvp2.js

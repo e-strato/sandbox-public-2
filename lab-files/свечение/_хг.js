@@ -11,7 +11,7 @@ const P = [
 ]
 const LBL = ['FRM', 'FGT', 'POOL', 'SUR', 'VIS', 'FORM'], lvl = (v) => (v >= 80 ? 'hi' : v >= 55 ? 'mid' : 'lo')
 const hg = (p, rar) => {
-  const logo = `/sandbox-public-2/site/img/teams/${p.t}.png`
+  const logo = `/sandbox2/site/img/teams/${p.t}.png`
   return `<div class="hg"><div class="kc kc--${p.tier} kc--${rar} g1"><div class="kc__in"><div class="kc__flip"><div class="kc__face">
 <div class="g1__face">
   <div class="g1__plate" data-l="1"><div class="g1__bg" data-l="2">
@@ -19,13 +19,13 @@ const hg = (p, rar) => {
     <i data-deco="2" class="logo-mask g1__logo g1__logo--a" style="--logo: url('${logo}')"></i>
     <i data-deco="2" class="logo-mask g1__logo g1__logo--b" style="--logo: url('${logo}')"></i>
     <i class="g1__pix" data-deco="1"></i></div>
-    <i class="g1__halo"></i><img class="ph" src="/sandbox-public-2/site/img/players/${p.img}.webp" alt="${p.nick}">
+    <i class="g1__halo"></i><img class="ph" src="/sandbox2/site/img/players/${p.img}.webp" alt="${p.nick}">
     <i class="g1__slices" data-deco="2"></i><i class="g1__scan" data-deco="3"></i><div class="g1__panel"></div>
     <i class="fx fx-shine"></i><i class="fx fx-spark"><b></b><b></b><b></b><b></b><b></b><b></b></i></div>
   <svg class="g1__frame" viewBox="0 0 220 308" preserveAspectRatio="none" aria-hidden="true"><polygon class="out" points="18,1 219,1 219,284 196,307 1,307 1,18"></polygon></svg>
   <div class="g1__tab"><span><img class="logo" src="${logo}" alt="${p.team}"></span><hr><span class="g1__serial"><b>${p.serial}</b><small>Сезон 1</small></span></div>
   <div class="g1__ovr"><b>${p.ovr}</b></div>
-  <div class="g1__heroes">${p.heroes.map(([h, n, m, w]) => `<div><img class="hero-ic" src="/sandbox-public-2/site/img/heroes/${h}.webp" alt="${n}"><small><b>${m} М</b><br>${w}%</small></div>`).join('')}</div>
+  <div class="g1__heroes">${p.heroes.map(([h, n, m, w]) => `<div><img class="hero-ic" src="/sandbox2/site/img/heroes/${h}.webp" alt="${n}"><small><b>${m} М</b><br>${w}%</small></div>`).join('')}</div>
   <span class="g1__role">${p.role}</span>
   <div class="g1__who"><div class="g1__nick">${p.nick}</div><div class="g1__name"><i class="flag flag--${p.flag}"></i>${p.name}</div></div>
   <div class="g1__stats">${p.st.map((v, i) => `<span><b data-v="${lvl(v)}">${v}</b><small>${LBL[i]}</small></span>`).join('')}</div>

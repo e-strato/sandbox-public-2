@@ -12,7 +12,7 @@ const ИГРОК = {
   позиция: 4,
   роль: 'Саппорт',
   команда: { имя: 'PARIVISION', тег: 'PV', лого: 'pv', цвет: 'var(--c-team-pv)' },
-  фото: '/sandbox-public-2/site/img/players/9class.webp',
+  фото: '/sandbox2/site/img/players/9class.webp',
   призовые: '$964 346',
   цифры: [
     { v: '1018', t: 'профматчей' },
@@ -121,10 +121,10 @@ const СОСТАВ = [
 // ——— Разметка ———
 const МЕСТНЫЕ_ГЕРОИ = ['rubick', 'hoodwink', 'tusk', 'beastmaster', 'faceless_void', 'lycan', 'mars', 'morphling', 'terrorblade']
 const героиИмя = Object.fromEntries([...ГЕРОИ, { id: 'marci', имя: 'Marci' }, { id: 'hoodwink', имя: 'Hoodwink' }].map((h) => [h.id, h.имя]))
-const героиКартинка = (id) => МЕСТНЫЕ_ГЕРОИ.includes(id) ? `/sandbox-public-2/site/img/heroes/${id}.webp` : `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${id}.png`
+const героиКартинка = (id) => МЕСТНЫЕ_ГЕРОИ.includes(id) ? `/sandbox2/site/img/heroes/${id}.webp` : `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${id}.png`
 const превью = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 const винрейт = (h) => Math.round((h.в / h.м) * 100)
-const лого = (k, мон = '') => k ? `<img class="pl-logo" src="/sandbox-public-2/site/img/teams/${k}.png" alt="" />` : `<span class="pl-logo pl-logo--mono">${мон}</span>`
+const лого = (k, мон = '') => k ? `<img class="pl-logo" src="/sandbox2/site/img/teams/${k}.png" alt="" />` : `<span class="pl-logo pl-logo--mono">${мон}</span>`
 
 // Полная карта — разметка компонента сайта (blocks/shared/card-full.html), данные 9Class
 const картаИгрока = (w = 360) => `
@@ -180,7 +180,7 @@ const матчСтрока = (m) => `<div class="pl-m${m.w ? ' is-w' : ''}"><img
 const геройСтрока = (h, max) => `<div class="pl-h"><img src="${героиКартинка(h.id)}" alt="" /><span><b>${h.имя}</b><small>${h.kda}</small></span><span class="pl-h__bar"><i style="--p: ${(h.м / max) * 100}%"></i></span><span class="pl-h__n">${h.м}<small> матчей</small></span><span class="pl-h__wr${винрейт(h) >= 67 ? ' is-hi' : ''}">${винрейт(h)} %</span></div>`
 
 // Наклон и блик карты — кодом сайта
-const подключитьНаклон = () => { const s = document.createElement('script'); s.src = '/sandbox-public-2/site/app.js'; document.body.append(s) }
+const подключитьНаклон = () => { const s = document.createElement('script'); s.src = '/sandbox2/site/app.js'; document.body.append(s) }
 
 // Переход «карточка → страница» (FLIP): карта стартует по центру экрана поверх затемнения и летит в свой слот на странице
 function переход(слот, { задержка = 700, длит = 900, перед, после } = {}) {

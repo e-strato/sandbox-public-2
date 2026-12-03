@@ -14,11 +14,11 @@ body { min-height: 100vh; background: var(--c-ui-bg); }
 /* Логотип игры (дирижёр 15.10: «логотипы игр добавить»): силуэт из games/*.svg (Simple Icons) цветом игры; MLBB — своей картинкой */
 .hd-gi { display: inline-block; flex: none; width: 22px; height: 22px; background: var(--gc); font-size: 0;
   -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
-.hd-gi--cs { --gc: var(--c-game-cs); --logo: url('/sandbox-public-2/lab-files/portal-header/games/cs.svg'); }
-.hd-gi--dota { --gc: var(--c-game-dota); --logo: url('/sandbox-public-2/lab-files/portal-header/games/dota.svg'); }
-.hd-gi--lol { --gc: var(--c-game-lol); --logo: url('/sandbox-public-2/lab-files/portal-header/games/lol.svg'); }
-.hd-gi--val { --gc: var(--c-game-val); --logo: url('/sandbox-public-2/lab-files/portal-header/games/val.svg'); }
-.hd-gi--mlbb { border-radius: 5px; background: url('/sandbox-public-2/lab-files/portal-header/games/mlbb.jpg') center / cover; -webkit-mask: none; mask: none; }
+.hd-gi--cs { --gc: var(--c-game-cs); --logo: url('/sandbox2/lab-files/portal-header/games/cs.svg'); }
+.hd-gi--dota { --gc: var(--c-game-dota); --logo: url('/sandbox2/lab-files/portal-header/games/dota.svg'); }
+.hd-gi--lol { --gc: var(--c-game-lol); --logo: url('/sandbox2/lab-files/portal-header/games/lol.svg'); }
+.hd-gi--val { --gc: var(--c-game-val); --logo: url('/sandbox2/lab-files/portal-header/games/val.svg'); }
+.hd-gi--mlbb { border-radius: 5px; background: url('/sandbox2/lab-files/portal-header/games/mlbb.jpg') center / cover; -webkit-mask: none; mask: none; }
 
 /* ——— v8 · bo3.gg: игры вкладками, разделы игры второй строкой ——— */
 .hd8__top { height: 56px; background: var(--c-ui-panel); }

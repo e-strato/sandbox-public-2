@@ -62,7 +62,7 @@
   const name = id => T[id][0]
   const code = id => T[id][2]
   const tcol = id => T[id][3] ? `var(${T[id][3]})` : null
-  const logo = (id, cls = '') => T[id][1] ? `<img class="hm-lg ${cls}" src="/sandbox-public-2/site/img/teams/${T[id][1]}.png" alt="" />` : `<em class="hm-lg hm-lg--mono ${cls}">${code(id)}</em>`
+  const logo = (id, cls = '') => T[id][1] ? `<img class="hm-lg ${cls}" src="/sandbox2/site/img/teams/${T[id][1]}.png" alt="" />` : `<em class="hm-lg hm-lg--mono ${cls}">${code(id)}</em>`
   const gtag = g => `<span class="hm-gt" style="--g:${GAMES[g].c}">${GAMES[g].n}</span>`
   const gc = m => GAMES[TOURS[m.tr].g].c
   const left = s => {
@@ -166,7 +166,7 @@
     const next = ms.filter(m => (m.st === 'soon' || m.st === 'delay') && m.t * 60 > now).sort((a, b) => a.t - b.t)
     const sl = +(ph.dataset.slide || 0)
     return `<header class="hm-top hm-top--me"><span class="hm-ava">K</span><div><b>Keyser</b><small><em class="hm-coin">◆</em> 1 240 очков · место 3 812</small></div><button type="button" class="hm-ic">${ICON.search}</button></header>
-      <div class="hm-car" data-car>${SLIDES.map((s, i) => `<a href="#" class="hm-slide ${i === sl ? 'is-on' : ''}" style="--art:url(/sandbox-public-2/site/img/heroes/${s.art}.webp)">${gtag(s.g)}${s.news ? '<span class="hm-slide__nw">Новость</span>' : ''}<b>${s.h}</b><span>${s.p}</span></a>`).join('')}</div>
+      <div class="hm-car" data-car>${SLIDES.map((s, i) => `<a href="#" class="hm-slide ${i === sl ? 'is-on' : ''}" style="--art:url(/sandbox2/site/img/heroes/${s.art}.webp)">${gtag(s.g)}${s.news ? '<span class="hm-slide__nw">Новость</span>' : ''}<b>${s.h}</b><span>${s.p}</span></a>`).join('')}</div>
       <div class="hm-cdots">${SLIDES.map((_, i) => `<button type="button" data-slide-to="${i}" ${i === sl ? 'aria-current="true"' : ''}></button>`).join('')}</div>
       <div class="hm-tiles">
         <a href="#" class="hm-tile"><span class="hm-tile__i">${logo('ts')}${logo('aur')}</span><b>Мои команды</b><small>Spirit в эфире</small></a>
@@ -174,7 +174,7 @@
         <a href="#" class="hm-tile">${ICON.rating}<b>Прогнозы</b><small>2 матча открыты</small><em class="hm-tile__n">2</em></a>
         <a href="#" class="hm-tile">${ICON.tours}<b>Турниры</b><small>6 идут сегодня</small></a>
       </div>
-      <a href="#" class="hm-tban" style="--art:url(/sandbox-public-2/site/img/heroes/terrorblade.webp)">
+      <a href="#" class="hm-tban" style="--art:url(/sandbox2/site/img/heroes/terrorblade.webp)">
         <p>${gtag('dota')}<span>Мальта · $1 000 000</span></p><b>BLAST Slam VIII</b>
         <ol class="hm-steps"><li class="is-done"><i></i>Группы<small>1–3 окт</small></li><li class="is-now"><i></i>Плей-офф<small>сейчас</small></li><li><i></i>Финал<small>11 окт</small></li></ol>
       </a>
@@ -216,7 +216,7 @@
         </div>
         ${m.note ? `<p class="hm-gcard__n">${m.note}</p>` : ''}
         ${m.win ? `<div class="hm-gcard__w"><span>${code(m.a)} ${m.win}%</span><span class="hm-bar"><i style="--p:${m.win}%"></i></span><span>${100 - m.win}% ${code(m.b)}</span></div>` : ''}
-        ${m.mvp ? `<p class="hm-gcard__mvp"><img src="/sandbox-public-2/site/img/players/pure.webp" alt="" /><span>Игрок матча — <b>${m.mvp}</b>, 14 / 2 / 11</span></p>` : ''}
+        ${m.mvp ? `<p class="hm-gcard__mvp"><img src="/sandbox2/site/img/players/pure.webp" alt="" /><span>Игрок матча — <b>${m.mvp}</b>, 14 / 2 / 11</span></p>` : ''}
         ${m.mine && tab === 'soon' ? `<p class="hm-gcard__mvp is-mine">В матче 2 твоих игрока · <a href="#">состав до ${hhmm(m.t)}</a></p>` : ''}
       </article>`
     }
@@ -234,7 +234,7 @@
     const air = ms.filter(m => AIR.includes(m.st) && m.viewers)
     const sl = Math.min(+(ph.dataset.slide || 0), air.length - 1), game = ph.dataset.game || 'all'
     const inGame = m => game === 'all' || TOURS[m.tr].g === game
-    const poster = (m, i) => `<article class="hm-poster ${i === sl ? 'is-on' : ''}" style="--art:url(/sandbox-public-2/site/img/heroes/${TOURS[m.tr].art}.webp);--ta:${tcol(m.a) || gc(m)};--tb:${tcol(m.b) || gc(m)}">
+    const poster = (m, i) => `<article class="hm-poster ${i === sl ? 'is-on' : ''}" style="--art:url(/sandbox2/site/img/heroes/${TOURS[m.tr].art}.webp);--ta:${tcol(m.a) || gc(m)};--tb:${tcol(m.b) || gc(m)}">
         <div class="hm-poster__top"><span class="hm-cap hm-cap--live"><i></i>${word(m)}</span><span class="hm-cap">${m.viewers} смотрят</span></div>
         <button type="button" class="hm-poster__play">${ICON.play}</button>
         <div class="hm-poster__sb">

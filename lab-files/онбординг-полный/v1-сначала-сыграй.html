@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..900;1,400..900&family=Archivo:wdth,wght@62..125,700..900&display=swap" />
-<link rel="stylesheet" href="/sandbox-public-2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
+<link rel="stylesheet" href="/sandbox2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
 <style>
 /* v1 · Сначала сыграй, потом сохрани (дирижёр 01.10, лаба «онбординг-полный»). Полноэкранная сцена, шаги — сцены, без модалки.
    Механики из разбора (внутренняя документация/исследование-онбординги.md): команда меняет стартовый набор и свет сцены → сундук,
@@ -505,14 +505,14 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
 
   // Карта F — разметка компонента сайта (blocks/shared/card-f.html)
   const картаF = (id) => { const p = ИГРОКИ[id]
-    const ph = p.фото ? `<img class="player-card__ph" src="/sandbox-public-2/site/img/players/${p.фото}.webp" alt="${p.ник}" />` : '<span class="player-card__ph player-card__ph--none"></span>'
-    const pop = p.фото ? `<img class="player-card__ph player-card__ph--pop" src="/sandbox-public-2/site/img/players/${p.фото}.webp" alt="" aria-hidden="true" />` : ''
+    const ph = p.фото ? `<img class="player-card__ph" src="/sandbox2/site/img/players/${p.фото}.webp" alt="${p.ник}" />` : '<span class="player-card__ph player-card__ph--none"></span>'
+    const pop = p.фото ? `<img class="player-card__ph player-card__ph--pop" src="/sandbox2/site/img/players/${p.фото}.webp" alt="" aria-hidden="true" />` : ''
     return `<div data-tilt class="player-card player-card--f player-card--${p.tier} player-card--${p.r}"><div class="player-card__in"><div class="player-card__body"></div>
       <div class="player-card__f-art"><i class="player-card__shine"></i><i class="player-card__spark"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="player-card__big">${p.ovr}</span>${ph}</div>${pop}
-      <div class="player-card__f-info"><b class="player-card__rarity">${RU[p.r]}</b><div class="player-card__f-ic">${p.герои.map((h, i) => `<span${i === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox-public-2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
+      <div class="player-card__f-info"><b class="player-card__rarity">${RU[p.r]}</b><div class="player-card__f-ic">${p.герои.map((h, i) => `<span${i === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
       <div class="player-card__f-team"><i class="player-card__flag player-card__flag--${p.флаг}"></i><span>${p.тег} · <b>POS ${p.pos}</b></span></div></div>
       <div class="player-card__f-strip"><b class="player-card__f-nick">${p.ник}</b><span class="player-card__ovr"><b>${p.ovr}</b><small>OVR</small></span></div><i class="player-card__glare"></i></div></div>` }
-  const аватар = (id, cls = '') => { const p = ИГРОКИ[id]; return p.фото ? `<i class="avatar ${cls}" style="--img: url(/sandbox-public-2/site/img/players/${p.фото}.webp)"></i>` : `<i class="avatar ${cls}">${p.ник[0]}</i>` }
+  const аватар = (id, cls = '') => { const p = ИГРОКИ[id]; return p.фото ? `<i class="avatar ${cls}" style="--img: url(/sandbox2/site/img/players/${p.фото}.webp)"></i>` : `<i class="avatar ${cls}">${p.ник[0]}</i>` }
   const лого = (k, m, cls = 'team-logo--lg') => `<i class="team-logo ${cls} t-${k}${k === 'xip' ? '' : ' is-logo'}">${m}</i>`
 
   // Наклон и блик карт — как app.js сайта [Карточка: наклон и блик]
@@ -534,7 +534,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
     st.classList.toggle('is-home', sc === 'home')
     $$('[data-sc]', st).forEach((s) => { s.hidden = s.dataset.sc !== view })
     $('[data-prog]').style.width = `${(ШАГ[sc] / 8) * 100}%`
-    if (sc === 'chest' && !$('[data-chest]').src) $('[data-chest]').src = '/sandbox-public-2/site/chest.html?form=chest&type=legend&embed'
+    if (sc === 'chest' && !$('[data-chest]').src) $('[data-chest]').src = '/sandbox2/site/chest.html?form=chest&type=legend&embed'
     if (sc === 'reveal') showCard(S.rv)
     if (sc === 'grid') renderGrid()
     if (sc === 'five') renderFive()

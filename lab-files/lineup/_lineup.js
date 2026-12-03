@@ -32,15 +32,15 @@
 
   // Мини-карта «Жетон» — разметка компонента сайта (website/blocks/screens/gallery.html), --w — ширина
   const карта = (id, w = 120, extra = '') => {
-    const x = п(id), лого = (cl, deco = '') => `<i class="logo-mask ${cl}" data-l="2"${deco} style="--logo: url('/sandbox-public-2/site/img/teams/${x.к}.png')"></i>`
+    const x = п(id), лого = (cl, deco = '') => `<i class="logo-mask ${cl}" data-l="2"${deco} style="--logo: url('/sandbox2/site/img/teams/${x.к}.png')"></i>`
     const spark = x.r === 'prism' || x.r === 'legend' ? '<i class="fx fx-spark" data-l="4"><b></b><b></b><b></b><b></b><b></b><b></b></i>' : ''
     return `<div class="kc mk kc--${сила(x.ovr)} kc--${x.r} m3" data-tilt style="--w: ${w}px"${extra}><div class="kc__in"><div class="kc__face"><div class="mk-plate">${лого('mk-logo')}${лого('mk-logo mk-logo--a', ' data-deco="2"')}${лого('mk-logo mk-logo--b', ' data-deco="2"')}`
-      + `<i class="mk-pix" data-deco="1"></i><i class="mk-halo"></i><img class="ph${x.фото ? '' : ' ph--sil'}" data-l="5" src="/sandbox-public-2/site/img/players/${x.фото || '_silhouette.png'}" alt="${x.ник}" /><i class="mk-scan" data-deco="3"></i><i class="fx fx-shine" data-l="4"></i>${spark}`
+      + `<i class="mk-pix" data-deco="1"></i><i class="mk-halo"></i><img class="ph${x.фото ? '' : ' ph--sil'}" data-l="5" src="/sandbox2/site/img/players/${x.фото || '_silhouette.png'}" alt="${x.ник}" /><i class="mk-scan" data-deco="3"></i><i class="fx fx-shine" data-l="4"></i>${spark}`
       + `<div class="m3__band"><span class="m3__pos">P${x.pos}</span><span class="m3__nick">${x.ник}</span></div><div class="m3__foot"><b>${КОМАНДЫ[x.к]}</b></div></div>`
       + `<svg class="mk-frame" viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true"><polygon points="14,1 159,1 159,181 140,199 1,199 1,14" /></svg>`
-      + `<div class="m3__tab"><img class="logo" src="/sandbox-public-2/site/img/teams/${x.к}.png" alt="${КОМАНДЫ[x.к]}" /></div><div class="m3__ovr"><b>${x.ovr}</b></div><i class="fx fx-glare"></i></div></div></div>`
+      + `<div class="m3__tab"><img class="logo" src="/sandbox2/site/img/teams/${x.к}.png" alt="${КОМАНДЫ[x.к]}" /></div><div class="m3__ovr"><b>${x.ovr}</b></div><i class="fx fx-glare"></i></div></div></div>`
   }
-  const лого = (к, cl = '') => `<img class="lu-logo ${cl}" src="/sandbox-public-2/site/img/teams/${к}.png" alt="${КОМАНДЫ[к]}" />`
+  const лого = (к, cl = '') => `<img class="lu-logo ${cl}" src="/sandbox2/site/img/teams/${к}.png" alt="${КОМАНДЫ[к]}" />`
   const матч = (x) => (x.матч ? `${x.матч[0] === 'live' ? '<i class="lu-dot"></i>' : ''}${КОРОТКО[x.к]} — ${КОРОТКО[x.матч[2]]} · ${x.матч[1]}` : 'Сегодня не играет')
 
   // Состояние: слоты по позициям 1–5 (id или null), капитан, игра, фильтр скамейки, поиск

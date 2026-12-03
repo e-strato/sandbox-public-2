@@ -5,14 +5,14 @@
 // Движок: данные серии + кусочки (x). Вариант задаёт раскладку: MA.вариант = (m, x) => html. Рамки — десктоп 1440 (уменьшается под окно) и телефон 390.
 ;(() => {
   const К = { ts: ['Team Spirit', 'ts'], tun: ['Tundra Esports', 'tun'], flc: ['Team Falcons', 'flc'], tl: ['Team Liquid', 'tl'], g2: ['G2 Esports', 0, 'G2'], faze: ['FaZe Clan', 0, 'FZ'], vit: ['Team Vitality', 0, 'VIT'], mgz: ['The MongolZ', 0, 'MGZ'] }
-  const лого = (id, cls = '') => { const t = К[id]; return t[1] ? `<img class="r-lg ${cls}" src="/sandbox-public-2/site/img/teams/${t[1]}.png" alt="" />` : `<span class="r-lg r-lg--mono ${cls}">${t[2]}</span>` }
+  const лого = (id, cls = '') => { const t = К[id]; return t[1] ? `<img class="r-lg ${cls}" src="/sandbox2/site/img/teams/${t[1]}.png" alt="" />` : `<span class="r-lg r-lg--mono ${cls}">${t[2]}</span>` }
   const имя = (id) => К[id][0]
   const ФОТО = { Yatoro: 'yatoro', rue: 'rue' }
-  const фото = (n) => `/sandbox-public-2/site/img/players/${ФОТО[n] ? ФОТО[n] + '.webp' : '_silhouette.png'}`
+  const фото = (n) => `/sandbox2/site/img/players/${ФОТО[n] ? ФОТО[n] + '.webp' : '_silhouette.png'}`
   const ава = (n, cls = 'a-ava') => `<img class="${cls}" src="${фото(n)}" alt="" />`
   const ГЕРОИ = ['terrorblade', 'morphling', 'mars', 'hoodwink', 'tusk', 'faceless_void', 'lycan', 'beastmaster', 'rubick']
   const ГЕРОЙ_ИМЯ = ['Terrorblade', 'Morphling', 'Mars', 'Hoodwink', 'Tusk', 'Faceless Void', 'Lycan', 'Beastmaster', 'Rubick']
-  const гер = (i, cls = 'a-hero') => `<img class="${cls}" src="/sandbox-public-2/site/img/heroes/${ГЕРОИ[i]}.webp" alt="${ГЕРОЙ_ИМЯ[i]}" title="${ГЕРОЙ_ИМЯ[i]}" />`
+  const гер = (i, cls = 'a-hero') => `<img class="${cls}" src="/sandbox2/site/img/heroes/${ГЕРОИ[i]}.webp" alt="${ГЕРОЙ_ИМЯ[i]}" title="${ГЕРОЙ_ИМЯ[i]}" />`
   const ЦВЕТ = { ts: 'var(--c-team-ts)', tun: 'var(--c-team-tun)', g2: 'var(--c-live)', faze: 'var(--c-accent)' }
 
   // CS: раунды строкой (A — первая команда, B — вторая) → разница по раундам для графика

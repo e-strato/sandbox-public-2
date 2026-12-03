@@ -13,7 +13,7 @@
     sen: ['Sentinels', 0, 'SEN'], prx: ['Paper Rex', 0, 'PRX'], loud: ['LOUD', 0, 'LOUD'], nrg: ['NRG', 0, 'NRG'], edg: ['EDward Gaming', 0, 'EDG'],
     onic: ['ONIC', 0, 'ON'], evos: ['EVOS', 0, 'EV'], rrq: ['RRQ Hoshi', 0, 'RRQ'], ae: ['Alter Ego', 0, 'AE'], xip: ['Xipto Esports', 0, 'XIP'], ive: ['Ivory', 0, 'IVR'],
   }
-  const лого = (id, cls = '') => { const t = К[id]; return t[1] ? `<img class="mx-lg ${cls}" src="/sandbox-public-2/site/img/teams/${t[1]}.png" alt="" />` : `<span class="mx-lg mx-lg--mono ${cls}">${t[2]}</span>` }
+  const лого = (id, cls = '') => { const t = К[id]; return t[1] ? `<img class="mx-lg ${cls}" src="/sandbox2/site/img/teams/${t[1]}.png" alt="" />` : `<span class="mx-lg mx-lg--mono ${cls}">${t[2]}</span>` }
   const имя = id => К[id][0]
   const тег = g => `<span class="mx-gt">${ИГРЫ[g]}</span>`
   const точки = s => `<span class="mx-form">${[...s].map(c => `<i class="${c === 'W' ? 'w' : 'l'}"></i>`).join('')}</span>`
@@ -78,8 +78,8 @@
         <section><h4>Последнее в игре</h4>
           <ul class="mx-ev"><li><time>23:40</time>${имя(m.a)} забрали Рошана</li><li><time>21:05</time>${имя(m.b)} снесли башню на центре</li><li><time>18:30</time>Драка у реки: 3 на 1 в пользу ${имя(m.a)}</li></ul></section>
         <section><h4>Твои игроки в матче</h4>
-          <p class="mx-pl"><img src="/sandbox-public-2/site/img/players/yatoro.webp" alt="" /><span>Yatoro · ${имя(m.a)}</span><b>+12.4</b></p>
-          <p class="mx-pl"><img src="/sandbox-public-2/site/img/players/_silhouette.png" alt="" /><span>Saksa · ${имя(m.b)}</span><b>+4.1</b></p></section>
+          <p class="mx-pl"><img src="/sandbox2/site/img/players/yatoro.webp" alt="" /><span>Yatoro · ${имя(m.a)}</span><b>+12.4</b></p>
+          <p class="mx-pl"><img src="/sandbox2/site/img/players/_silhouette.png" alt="" /><span>Saksa · ${имя(m.b)}</span><b>+4.1</b></p></section>
       </div>
       <footer class="mx-qv__ft"><a class="mx-btn mx-btn--main" href="#">Смотреть · Twitch RU</a><a class="mx-btn" href="#">Страница матча</a></footer>`,
     done: m => `
@@ -89,7 +89,7 @@
       </div>
       <div class="mx-qv__grid">
         <section><h4>Игрок матча</h4>
-          <p class="mx-pl"><img src="/sandbox-public-2/site/img/players/pure.webp" alt="" /><span>Pure · ${имя(m.a)}<small>14 / 2 / 11 за две карты</small></span></p></section>
+          <p class="mx-pl"><img src="/sandbox2/site/img/players/pure.webp" alt="" /><span>Pure · ${имя(m.a)}<small>14 / 2 / 11 за две карты</small></span></p></section>
         <section><h4>Рейтинг после матча</h4>
           <p class="mx-rt"><span>${имя(m.a)}</span><b class="up">+18</b><small>3-е → 2-е место</small></p>
           <p class="mx-rt"><span>${имя(m.b)}</span><b class="down">−12</b><small>7-е → 9-е место</small></p></section>
@@ -250,7 +250,7 @@
     форма: m => `<div class="mx-forms"><p>${лого(m.a, 'sm')}${точки('WWLWW')}</p><p>${лого(m.b, 'sm')}${точки('LWWLL')}</p></div>`,
     голос: m => `<div class="mx-vote2"><button type="button" class="is-on">${лого(m.a, 'sm')}<span>${имя(m.a)}</span><b>58%</b></button><button type="button">${лого(m.b, 'sm')}<span>${имя(m.b)}</span><b>42%</b></button></div>`,
     встречи: m => `<div class="mx-chance"><span>${имя(m.a)} <b>3</b></span><div class="mx-bar"><i style="--p:60%"></i></div><span><b>2</b> ${имя(m.b)}</span></div>`,
-    игрок: m => `<p class="mx-pl"><img src="/sandbox-public-2/site/img/players/pure.webp" alt="" /><span>Pure · ${имя(m.a)}<small>игрок матча · 14 / 2 / 11</small></span></p>`,
+    игрок: m => `<p class="mx-pl"><img src="/sandbox2/site/img/players/pure.webp" alt="" /><span>Pure · ${имя(m.a)}<small>игрок матча · 14 / 2 / 11</small></span></p>`,
     события: m => `<ul class="mx-ev"><li><time>23:40</time>${имя(m.a)} забрали Рошана</li><li><time>21:05</time>${имя(m.b)} снесли башню на центре</li></ul>`,
     новость: m => `<a class="mx-nw" href="#">Разбор: как ${имя(m.a)} закрыла серию за 82 минуты<small>15 минут назад</small></a>`,
     кнопки: (m, k) => k === 'live' ? `<a class="mx-btn mx-btn--main" href="#">Смотреть</a><a class="mx-btn" href="#">Страница матча</a>` : `<a class="mx-btn mx-btn--main" href="#">Страница матча</a>`,

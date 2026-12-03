@@ -6,7 +6,7 @@
     ts: ['Team Spirit', 'ts'], tun: ['Tundra Esports', 'tun'], g2: ['G2 Esports', 0, 'G2'], faze: ['FaZe Clan', 0, 'FZ'],
     flc: ['Team Falcons', 'flc'], tl: ['Team Liquid', 'tl'], gg: ['Gaimin Gladiators', 'gg'], pv: ['PARIVISION', 'pv'], vit: ['Team Vitality', 0, 'VIT'], mgz: ['The MongolZ', 0, 'MGZ'],
   }
-  const лого = (id, cls = '') => { const t = К[id]; return t[1] ? `<img class="r-lg ${cls}" src="/sandbox-public-2/site/img/teams/${t[1]}.png" alt="" />` : `<span class="r-lg r-lg--mono ${cls}">${t[2]}</span>` }
+  const лого = (id, cls = '') => { const t = К[id]; return t[1] ? `<img class="r-lg ${cls}" src="/sandbox2/site/img/teams/${t[1]}.png" alt="" />` : `<span class="r-lg r-lg--mono ${cls}">${t[2]}</span>` }
   const имя = (id) => К[id][0]
   const h = { лого, имя }
   const R = window.RICH
@@ -68,7 +68,7 @@
       }
       const Г = ['terrorblade', 'morphling', 'mars', 'hoodwink', 'tusk', 'faceless_void', 'lycan', 'beastmaster', 'rubick']
       const сколько = m.S.мом === 'pre' ? 0 : m.S.мом === 'draft' ? 2 : 5
-      const ряд = (k, j) => `<p>${лого(m[k], 'sm')}${[0, 1, 2, 3, 4].map((i) => i < сколько ? `<img class="p-hero" src="/sandbox-public-2/site/img/heroes/${Г[(i + j * 4) % 9]}.webp" alt="" />` : i === сколько && m.S.мом === 'draft' && !j ? '<span class="p-hero p-hero--now">выбирает…</span>' : '<span class="p-hero p-hero--wait"></span>').join('')}</p>`
+      const ряд = (k, j) => `<p>${лого(m[k], 'sm')}${[0, 1, 2, 3, 4].map((i) => i < сколько ? `<img class="p-hero" src="/sandbox2/site/img/heroes/${Г[(i + j * 4) % 9]}.webp" alt="" />` : i === сколько && m.S.мом === 'draft' && !j ? '<span class="p-hero p-hero--now">выбирает…</span>' : '<span class="p-hero p-hero--wait"></span>').join('')}</p>`
       return `<div class="p-draft">${ряд('a', 0)}${ряд('b', 1)}<p class="p-draft__bans"><small>Баны</small>${['Ahri', 'Pudge', 'Invoker', 'Sniper'].slice(0, m.S.мом === 'pre' ? 0 : 4).map((b) => `<span>${b}</span>`).join('') || '<span class="is-wait">после начала драфта</span>'}</p></div>`
     },
     // Шанс победы (hltv) + перевес (cyberscore)
@@ -99,8 +99,8 @@
     // Трансляция: заглушка плеера, площадки со счётчиками (dltv)
     стрим: (m) => `<div class="p-stream"><div class="p-stream__v"><span class="p-play">▶</span><p>${m.S.live ? '<i class="r-dot"></i>В эфире · ' + m.S.гл : m.S.мом === 'done' ? 'Запись · 2 ч 18 мин' : 'Начало трансляции в 16:45'}</p></div>
       <p class="p-stream__t"><button class="is-on" type="button">Twitch · RU <small>12 тыс.</small></button><button type="button">YouTube · EN <small>8 тыс.</small></button><button type="button">Kick <small>2 тыс.</small></button></p></div>`,
-    мои: (m) => `<div class="p-my">${(m.g === 'cs' ? [['m0NESY', 'g2', '+14.2'], ['broky', 'faze', '+6.8']] : [['Yatoro', 'ts', '+12.4'], ['Saksa', 'tun', '+4.1']]).map(([n, k, o]) => `<p><img class="x-ava" src="/sandbox-public-2/site/img/players/${n === 'Yatoro' ? 'yatoro.webp' : '_silhouette.png'}" alt="" /><span><b>${n}</b><small>${имя(m[k === m.a ? 'a' : 'b'])}</small></span><em>${m.S.мом === 'pre' ? 'прогноз ' + (parseFloat(o) * 1.4).toFixed(1) : o}</em></p>`).join('')}<a class="p-link" href="#">${m.S.мом === 'pre' ? 'Собрать состав до 17:00 ›' : 'Мой состав ›'}</a></div>`,
-    mvp: (m) => `<div class="x-mvp"><img class="x-ava" src="/sandbox-public-2/site/img/players/${m.g === 'cs' ? '_silhouette.png' : 'yatoro.webp'}" alt="" /><div><small>Игрок матча</small><b>${m.g === 'cs' ? 'm0NESY · G2' : 'Yatoro · Team Spirit'}</b><p>${m.g === 'cs' ? '1.41 рейтинг · 92 ADR · 3 эйса' : '14 / 2 / 11 · 812 золота в минуту · Terrorblade, Morphling'}</p></div></div>`,
+    мои: (m) => `<div class="p-my">${(m.g === 'cs' ? [['m0NESY', 'g2', '+14.2'], ['broky', 'faze', '+6.8']] : [['Yatoro', 'ts', '+12.4'], ['Saksa', 'tun', '+4.1']]).map(([n, k, o]) => `<p><img class="x-ava" src="/sandbox2/site/img/players/${n === 'Yatoro' ? 'yatoro.webp' : '_silhouette.png'}" alt="" /><span><b>${n}</b><small>${имя(m[k === m.a ? 'a' : 'b'])}</small></span><em>${m.S.мом === 'pre' ? 'прогноз ' + (parseFloat(o) * 1.4).toFixed(1) : o}</em></p>`).join('')}<a class="p-link" href="#">${m.S.мом === 'pre' ? 'Собрать состав до 17:00 ›' : 'Мой состав ›'}</a></div>`,
+    mvp: (m) => `<div class="x-mvp"><img class="x-ava" src="/sandbox2/site/img/players/${m.g === 'cs' ? '_silhouette.png' : 'yatoro.webp'}" alt="" /><div><small>Игрок матча</small><b>${m.g === 'cs' ? 'm0NESY · G2' : 'Yatoro · Team Spirit'}</b><p>${m.g === 'cs' ? '1.41 рейтинг · 92 ADR · 3 эйса' : '14 / 2 / 11 · 812 золота в минуту · Terrorblade, Morphling'}</p></div></div>`,
     рейтинг: (m) => `<div class="p-rate"><p>${лого(m.a, 'sm')}<span>${имя(m.a)}</span><b class="up">+18</b><small>3-е → 2-е</small></p><p>${лого(m.b, 'sm')}<span>${имя(m.b)}</span><b class="dn">−12</b><small>8-е → 9-е</small></p></div>`,
     новости: (m) => `<div class="p-news">${[
       [m.S.мом === 'done' ? 'Разбор: как ' + имя(m.a) + ' закрыли серию за 82 минуты' : 'Превью: ' + имя(m.a) + ' — фавориты, но ' + имя(m.b) + ' выбили их на прошлом турнире', 'статья · 15 мин назад'],
@@ -113,10 +113,10 @@
   const цвет = { ts: 'var(--c-team-ts)', tun: 'var(--c-team-tun)', g2: 'var(--c-live)', faze: 'var(--c-accent)' }
   const доля = (мом) => ({ pre: 0, draft: 0, live1: 0.55, break: 1, live2: 1.3, done: 1.75 })[мом]
   const ГР = ['terrorblade', 'morphling', 'mars', 'hoodwink', 'tusk', 'faceless_void', 'lycan', 'beastmaster', 'rubick']
-  const гер = (i, кл = 'p-hero') => `<img class="${кл}" src="/sandbox-public-2/site/img/heroes/${ГР[i % 9]}.webp" alt="" />`
+  const гер = (i, кл = 'p-hero') => `<img class="${кл}" src="/sandbox2/site/img/heroes/${ГР[i % 9]}.webp" alt="" />`
   const ГЕРОЙ_ИМЯ = ['Terrorblade', 'Morphling', 'Mars', 'Hoodwink', 'Tusk', 'Faceless Void', 'Lycan', 'Beastmaster', 'Rubick']
   const ФОТО = { Yatoro: 'yatoro', rue: 'rue' }
-  const ава = (n, кл = 'x-ava') => `<img class="${кл}" src="/sandbox-public-2/site/img/players/${ФОТО[n] ? ФОТО[n] + '.webp' : '_silhouette.png'}" alt="" />`
+  const ава = (n, кл = 'x-ava') => `<img class="${кл}" src="/sandbox2/site/img/players/${ФОТО[n] ? ФОТО[n] + '.webp' : '_silhouette.png'}" alt="" />`
   const РОЛИ = {
     dota: ['Керри', 'Мид', 'Хардлейн', 'Поддержка 4', 'Поддержка 5'],
     g2: ['Райфлер', 'Райфлер', 'Снайпер', 'Капитан', 'Райфлер'], faze: ['Капитан', 'Райфлер', 'Райфлер', 'Снайпер', 'Райфлер'],

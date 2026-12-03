@@ -5,7 +5,7 @@
 // Перехватывает MVPC.render (../widget-mvp-3/_m5.js) только для матча (o.match); остальные места — как было. Подключать после _m5.js.
 // MVP — по данным серии из GS_DATA (OpenDota): больше всех (убийства + помощь) / смерти за серию. Цифры — сумма серии (K / D / A, урон) и среднее (GPM, XPM).
 // ‼️ v2 показывает Pure (MVP4_PICK) — у настоящего MVP серии gpk~ фото нет, он в v3 с генерацией.
-// Фото: вырезанное (/sandbox-public-2/site/img/players) → фото с dota2.ru (../widget-mvp-2/faces) → генерация. window.MVP4_GEN = true — всегда генерация (показать заглушку).
+// Фото: вырезанное (/sandbox2/site/img/players) → фото с dota2.ru (../widget-mvp-2/faces) → генерация. window.MVP4_GEN = true — всегда генерация (показать заглушку).
 // ‼️ Генерация — заглушка: арт героя в цвет команды с ником; настоящие картинки — у Марата.
 (() => {
   const M5 = window.MVPC, D = window.GS_DATA; if (!M5 || !D) return;
@@ -15,7 +15,7 @@
   const FACES = ['33', 'ame', 'batyuk', 'davai', 'insania', 'larl', 'malr1ne', 'mira', 'nightfall', 'pure', 'quinn', 'rue', 'saksa', 'satanic', 'skiter', 'sumail', 'topson', 'wisper', 'wits', 'yatoro', 'yuma', 'yuragi'];
   const photo = nick => { const n = nick.toLowerCase().replace(/[^a-z0-9]/g, '');
     if (window.MVP4_GEN) return null;
-    if (CUT.includes(n)) return { src: `/sandbox-public-2/site/img/players/${n}.webp`, cut: true };
+    if (CUT.includes(n)) return { src: `/sandbox2/site/img/players/${n}.webp`, cut: true };
     if (FACES.includes(n)) return { src: `../widget-mvp-2/faces/${n}.webp`, cut: false };
     return null };
   const teamId = name => { const w = String(name).toLowerCase().split(/\s+/)[0];

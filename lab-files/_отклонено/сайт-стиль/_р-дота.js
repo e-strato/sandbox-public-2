@@ -6,7 +6,7 @@
      онб     — обучение: главы-задания с героем и наградой-предметом, сверху шкала уровня новичка. */
 (() => {
   const { лого, моно, логоИли, картаF, ИГРОКИ, РЕДКОСТЬ, ТУРНИРЫ, матчСтрокаГл, ГАЛЕРЕЯ, СУНДУКИ, ШАГИ } = САЙТ.h
-  const фото = (ид) => `/sandbox-public-2/site/img/players/${ИГРОКИ[ид].фото || '_silhouette.png'}`
+  const фото = (ид) => `/sandbox2/site/img/players/${ИГРОКИ[ид].фото || '_silhouette.png'}`
   const КОМАНДА = { PV: 'pv', TUN: 'tun', TS: 'ts', FLC: 'flc' }
   const ПОЗИЦИЯ = { 1: 'Керри', 2: 'Мид', 3: 'Хардлейн', 4: 'Саппорт', 5: 'Полный саппорт' }
   const цена = (n) => `<span class="a-gc__price"><i></i><b>${n.toLocaleString('ru')}</b></span>`
@@ -19,7 +19,7 @@
   <a class="a-brand"><i class="a-brand__mark">F</i><span>Fantasy <b>Dota 2</b></span></a>
   <div class="a-seg"><button type="button" aria-pressed="true">Dota 2</button><button type="button" aria-pressed="false">LoL</button></div>
   <nav class="a-nav">${['Главная', 'Матчи', 'Сундуки', 'Коллекция', 'Лидеры', 'Квесты'].map((t) => `<a${t === текущий ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-  <div class="a-hd__right"><span class="l7-lvl"><b>12</b><small>уровень</small></span><span class="a-coins"><i></i><b>1 000</b></span><span class="l7-me"><img src="/sandbox-public-2/site/img/heroes/rubick.webp" alt="" /></span></div>
+  <div class="a-hd__right"><span class="l7-lvl"><b>12</b><small>уровень</small></span><span class="a-coins"><i></i><b>1 000</b></span><span class="l7-me"><img src="/sandbox2/site/img/heroes/rubick.webp" alt="" /></span></div>
 </div></header>`
 
   // Пати: пятёрка на сегодня — портреты в рамках, снизу герой, которого игрок вероятнее возьмёт
@@ -38,7 +38,7 @@
 <main class="a-page l7-home">
   <div class="l7-home__main">
     <section class="l7-ev">
-      <i class="l7-ev__art l7-ev__art--a" style="background-image: url(/sandbox-public-2/site/img/heroes/faceless_void.webp)"></i><i class="l7-ev__art l7-ev__art--b" style="background-image: url(/sandbox-public-2/site/img/heroes/terrorblade.webp)"></i>
+      <i class="l7-ev__art l7-ev__art--a" style="background-image: url(/sandbox2/site/img/heroes/faceless_void.webp)"></i><i class="l7-ev__art l7-ev__art--b" style="background-image: url(/sandbox2/site/img/heroes/terrorblade.webp)"></i>
       <div class="l7-ev__top"><span class="a-live"><i class="a-dot"></i>Live</span><span>DreamLeague · Сезон 27 · Плей-офф · Bo3</span><span class="l7-ev__clock">Карта 2 · 27:41</span></div>
       <div class="l7-ev__teams">
         <div class="l7-ev__team l7-ev__team--a">${лого('ts')}<b>Team Spirit</b><small>Силы Света · 2 твоих игрока</small></div>
@@ -73,7 +73,7 @@
     <section class="a-panel l7-bp">
       <div class="l7-bp__lvl"><span class="l7-bp__n">12</span><span><b>Сезонный путь</b><small>340 / 500 очков до уровня 13</small></span></div>
       <span class="a-bar" style="--p: 68%"><i></i></span>
-      <div class="l7-bp__next"><span class="l7-item l7-item--prism"><img src="/sandbox-public-2/site/img/heroes/rubick.webp" alt="" /></span><span><small>Награда уровня 13</small><b>Фон карты «Rubick»</b><em>Mythical</em></span></div>
+      <div class="l7-bp__next"><span class="l7-item l7-item--prism"><img src="/sandbox2/site/img/heroes/rubick.webp" alt="" /></span><span><small>Награда уровня 13</small><b>Фон карты «Rubick»</b><em>Mythical</em></span></div>
     </section>
     <section class="a-panel">
       <div class="a-ph"><h3>Задания</h3><span class="a-muted">до 00:00</span></div>
@@ -124,7 +124,7 @@
 <main class="a-page l7-pl">
   <section class="l7-prof">
     <i class="l7-prof__art" style="background-image: url(${героиКартинка('rubick')})"></i>
-    <span class="l7-prof__ph"><img src="/sandbox-public-2/site/img/players/9class.webp" alt="9Class" /></span>
+    <span class="l7-prof__ph"><img src="/sandbox2/site/img/players/9class.webp" alt="9Class" /></span>
     <div class="l7-prof__who">
       <div class="l7-prof__team">${лого('pv')}<b>PARIVISION</b><span class="a-tag">Pos 4 · Саппорт</span></div>
       <h1 class="a-plh__nick">9Class</h1>

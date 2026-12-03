@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sofia+Sans:wght@400;500;600;700;800;900&display=swap" />
-<link rel="stylesheet" href="/sandbox-public-2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
+<link rel="stylesheet" href="/sandbox2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
 <style>
 /* v5 · v4 с шапкой прода и спокойнее: виджетов меньше (слева — матчи и лучшие игроки; в центре — матч дня, лучшие выступления, сетка;
    справа — пятёрка и сундук), логотипы команд и игр — нейтральные, цвет остался только у рейтинга, live и Fantasy.
@@ -55,7 +55,7 @@
 .hd__ic { display: flex; align-items: center; gap: 14px; }
 .coins { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--c-coin); }
 .coins i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--c-rarity-foil-1), var(--c-coin) 50%, var(--c-rarity-foil-2)); }
-.ava { width: 34px; height: 34px; border-radius: 50%; background: url(/sandbox-public-2/site/img/players/9class.webp) center 15% / 170% no-repeat, var(--c-tier-elite-2); box-shadow: 0 0 0 2px var(--c-white); }
+.ava { width: 34px; height: 34px; border-radius: 50%; background: url(/sandbox2/site/img/players/9class.webp) center 15% / 170% no-repeat, var(--c-tier-elite-2); box-shadow: 0 0 0 2px var(--c-white); }
 .gm { display: flex; align-items: center; gap: 4px; height: 60px; }
 .gm button { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 15px; white-space: nowrap; }
 .gm button:hover { background: color-mix(in srgb, var(--c-white) 12%, transparent); }
@@ -712,7 +712,7 @@ function fx(m) {
 }
 function renderFeat() {
   const m = byId(FEAT[fi])
-  const tr = TRANSFERS.map(([p, from, to, fee]) => `<li><i class="ph"${PHOTO[p] ? ` style="background-image: url(/sandbox-public-2/site/img/players/${PHOTO[p]}.webp)"` : ''}>${PHOTO[p] ? '' : p[0]}</i><div><b>${p}</b><small>${T[from][1]} ${lg(from)} ▸ ${lg(to)} ${T[to][1]}</small></div><em${fee ? '' : ' class="fa"'}>${fee || 'свободный агент'}</em></li>`).join('')
+  const tr = TRANSFERS.map(([p, from, to, fee]) => `<li><i class="ph"${PHOTO[p] ? ` style="background-image: url(/sandbox2/site/img/players/${PHOTO[p]}.webp)"` : ''}>${PHOTO[p] ? '' : p[0]}</i><div><b>${p}</b><small>${T[from][1]} ${lg(from)} ▸ ${lg(to)} ${T[to][1]}</small></div><em${fee ? '' : ' class="fa"'}>${fee || 'свободный агент'}</em></li>`).join('')
   $('#mid').innerHTML = `<div class="box"><div class="ft"><div class="ft__t"><i class="gi gi--${TOURS[m.tr][0]}">${gic(TOURS[m.tr][0])}</i>${TOURS[m.tr][1]}</div>${head(m)}${m.st !== 'up' && TOURS[m.tr][0] === 'dota' ? nwGraph(m) : ''}${who(m)}</div>
       <div class="car"><button type="button" data-fi="-1">‹ Назад</button><div class="dots">${FEAT.map((_, i) => `<i class="${i === fi ? 'is-on' : ''}" data-dot="${i}"></i>`).join('')}</div><button type="button" data-fi="1">Дальше ›</button></div></div>
     ${topPerf()}${bracket()}`
@@ -737,7 +737,7 @@ function ratings(m, id) {
   return T[id][3].map((p) => {
     const rt = m.st === 'up' ? null : Math.round((5.6 + r() * 3.9) * 10) / 10
     const fp = rt == null ? null : Math.round((rt - 5) * 9 * 10) / 10
-    return { p, rt, fp, ph: PHOTO[p] ? ` style="background-image: url(/sandbox-public-2/site/img/players/${PHOTO[p]}.webp)"` : '', me: MINE.includes(p) }
+    return { p, rt, fp, ph: PHOTO[p] ? ` style="background-image: url(/sandbox2/site/img/players/${PHOTO[p]}.webp)"` : '', me: MINE.includes(p) }
   })
 }
 function renderMatch() {
@@ -827,7 +827,7 @@ let stTr = 'dl', ldT = 'rt', metaT = 'pick'
 
 const wl = (w) => `<i class="wl wl--${w ? 'w' : 'l'}">${w ? 'W' : 'L'}</i>`
 const form = (id, n = 5) => { const r = seed(id.length * 131 + id.charCodeAt(0)); return Array.from({ length: n }, () => r() < 0.55) }
-const phOf = (p) => (PHOTO[p] ? ` style="background-image: url(/sandbox-public-2/site/img/players/${PHOTO[p]}.webp)"` : '')
+const phOf = (p) => (PHOTO[p] ? ` style="background-image: url(/sandbox2/site/img/players/${PHOTO[p]}.webp)"` : '')
 
 function h2h(m) {
   const r = seed(m.id * 71), a = 1 + Math.floor(r() * 4), b = 5 - a
@@ -874,7 +874,7 @@ function meta() {
   const tabs = [['pick', 'Пики'], ['ban', 'Баны']].map(([k, l]) => `<button class="${k === metaT ? 'is-on' : ''}" type="button" data-mt="${k}">${l}</button>`).join('')
   $('#meta').innerHTML = `<div class="box__h"><b>Мета героев</b><div class="seg">${tabs}</div></div>
     <div class="meta__h"><span></span><span>Герой</span><span>${metaT === 'pick' ? 'Пики' : 'Баны'}, % матчей</span><span>Побед</span></div>
-    <div class="meta">${rows.map((x) => `<div class="meta__r"><img src="/sandbox-public-2/site/img/heroes/${x.id}.webp" alt="" /><span>${x.name}</span><div class="meta__bar"><i style="width:${(x.p / mx) * 100}%"></i></div><em class="${x.w >= 50 ? 'up' : 'dn'}">${x.w}%</em></div>`).join('')}</div>`
+    <div class="meta">${rows.map((x) => `<div class="meta__r"><img src="/sandbox2/site/img/heroes/${x.id}.webp" alt="" /><span>${x.name}</span><div class="meta__bar"><i style="width:${(x.p / mx) * 100}%"></i></div><em class="${x.w >= 50 ? 'up' : 'dn'}">${x.w}%</em></div>`).join('')}</div>`
 }
 
 function league() {

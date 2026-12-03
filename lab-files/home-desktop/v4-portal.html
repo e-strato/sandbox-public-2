@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Roboto+Condensed:wght@500..700&display=swap" />
-<link rel="stylesheet" href="/sandbox-public-2/site/styles.css" /><link rel="stylesheet" href="_home.css" />
+<link rel="stylesheet" href="/sandbox2/site/styles.css" /><link rel="stylesheet" href="_home.css" />
 <style>
 /* v4 «Портал» — Destiny 2 Portal + EA FC «For You»: одно «главное сейчас» во всю ширину, справа награда с прогрессом, снизу входы по 5 играм. */
 .p { display: grid; gap: 16px; }
@@ -84,7 +84,7 @@ const главное = g => {
   const мм = ВСЕ.filter(m => m.g === g)
   return мм.find(m => m.главный) || мм.find(m => m.st === 'live') || мм.find(m => ЭФИР.includes(m.st)) || мм.filter(m => m.st === 'soon').sort((a, b) => a.t - b.t)[0] || мм.find(m => m.st === 'done')
 }
-const ФОТО = { ts: '/sandbox-public-2/site/img/players/yatoro.webp' }
+const ФОТО = { ts: '/sandbox2/site/img/players/yatoro.webp' }
 let игра = 'dota', сделано = new Set(['aur-bb'])
 
 const герой = m => {

@@ -60,13 +60,13 @@
     const top = (av, cap, right = '') => `<div class="t2-p__top"><span class="w-logo t3-av">${av}</span><span class="t3-prof__n"><b>${n}</b><span class="w-cap">${cap}</span></span>${right}</div>`
     const ai = s.db === 'ai' || s.cardv ? (s.asked && s.asked[n] ? `<div class="r2-ai"><span class="r2-ai__t">ИИ</span><span>${aiText(n)}</span></div><div class="w-cap r2-c__src">Собрано ИИ из открытых источников — может быть неточно</div>`
       : `<button class="r2-btn r2-btn--ghost" data-ask="${n}">✦ Спросить ИИ об игроке</button>`) : ''
-    const prof0 = s.cardv === 'page' ? `<a class="r2-btn r2-btn--ghost r2-prof" href="/sandbox-public-2/site/player.html" target="_blank" rel="noopener">Профиль игрока ›</a>` : ''
+    const prof0 = s.cardv === 'page' ? `<a class="r2-btn r2-btn--ghost r2-prof" href="/sandbox2/site/player.html" target="_blank" rel="noopener">Профиль игрока ›</a>` : ''
     const nw0 = newsOf(n), ex0 = s.cardv && nw0 ? `<div class="r2-cn"><div class="r2-nl__h">${nw0[2]}</div><div class="r2-nl__m"><span>${nw0[0]}</span>${link(nw0[3])}</div></div>` : ''
     if (st === 'little') return shell(top(ini(n), `${t.name} · ${role}`) + subLine + `<div class="r2-msg"><b>Данных мало</b><span>Найден в базе, но сыграл меньше 5 матчей на про-сцене — рейтинга и формы пока нет.</span></div>` + ex0 + ai + prof0)
     if (st === 'none') return shell(top('?', `${t.name} · ${role}`) + subLine + `<div class="r2-msg"><b>В базе не найден</b><span>Новый игрок — данные появятся после первых матчей.</span></div>` + ex0 + ai + prof0)
     if (st === 'error') return shell(top(ini(n), `${t.name} · ${role}`) + subLine + `<div class="r2-msg r2-msg--err"><b>Не удалось загрузить</b><span>База Dota 2 не ответила. Остальное на странице работает.</span><button class="r2-btn" data-retry="${n}">Повторить</button></div>`)
     const nw = newsOf(n), extra = s.cardv && nw ? `<div class="r2-cn"><div class="r2-nl__h">${nw[2]}</div><div class="r2-nl__m"><span>${nw[0]}</span>${link(nw[3])}</div></div>` : ''
-    const prof = s.cardv === 'page' ? `<a class="r2-btn r2-btn--ghost r2-prof" href="/sandbox-public-2/site/player.html" target="_blank" rel="noopener">Профиль игрока ›</a>` : ''
+    const prof = s.cardv === 'page' ? `<a class="r2-btn r2-btn--ghost r2-prof" href="/sandbox2/site/player.html" target="_blank" rel="noopener">Профиль игрока ›</a>` : ''
     return shell(top(ini(n), `${t.name} · ${role} · #${rank(n)}`, `<span class="t3-dots">${form(n).map(c => `<i class="${c}"></i>`).join('')}</span>`) + subLine + (s.cardv ? extra : sub ? `<div class="w-cap r2-c__src">Источник: ${sub.src}</div>` : `<div class="w-cap r2-c__src">Основной состав</div>`) + ai + prof)
   }
 
@@ -80,7 +80,7 @@
         ${nw ? `<div class="w-lbl" style="margin-top:16px">Новость</div><div class="r2-cn" style="margin-top:0"><div class="r2-nl__h">${nw[2]}</div><div class="r2-nl__m"><span>${nw[0]}</span>${link(nw[3])}</div></div>` : ''}
         ${st === 'none' ? `<div class="r2-msg"><b>В базе не найден</b><span>Новый игрок — данные появятся после первых матчей.</span></div>` : st === 'little' ? `<div class="r2-msg"><b>Данных мало</b><span>Меньше 5 матчей на про-сцене.</span></div>` : ''}
         ${s.asked && s.asked[n] ? `<div class="r2-ai"><span class="r2-ai__t">ИИ</span><span>${aiText(n)}</span></div><div class="w-cap r2-c__src">Собрано ИИ из открытых источников — может быть неточно</div>` : `<button class="r2-btn r2-btn--ghost" data-ask="${n}">✦ Спросить ИИ об игроке</button>`}
-        <a class="r2-btn r2-btn--ghost r2-prof" href="/sandbox-public-2/site/player.html" target="_blank" rel="noopener">Открыть полную страницу ↗</a>
+        <a class="r2-btn r2-btn--ghost r2-prof" href="/sandbox2/site/player.html" target="_blank" rel="noopener">Открыть полную страницу ↗</a>
       </div></div>` }
 
   // v7 поиска (cardv = 'page2', дирижёр 20.10: «всё совместить, основа v6»): страница игрока на весь виджет —
@@ -89,7 +89,7 @@
   const playerPage2 = (n, s) => { const t = TEAMS.find(x => x.players.some(p => p[0] === n)), [, role, sub] = t.players.find(p => p[0] === n), nw = newsOf(n)
     const st = s.fixed && s.fixed[n] ? 'found' : (DBST[n] || 'found'), loading = !(s.loaded && s.loaded[n])
     const hd = `<div class="w-hd tt-hd2"><button class="tt-arr" data-unpick aria-label="Назад">${'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button><span class="tt-hd2__t"><b>${n}</b><span class="w-cap">${t.name} · ${role}</span></span></div>`
-    const foot = `<div class="r2-pf"><a class="r2-btn r2-pf__b" href="/sandbox-public-2/site/player.html" target="_blank" rel="noopener">Открыть профиль игрока</a></div>`
+    const foot = `<div class="r2-pf"><a class="r2-btn r2-pf__b" href="/sandbox2/site/player.html" target="_blank" rel="noopener">Открыть профиль игрока</a></div>`
     const blk = (title, inner, cls = '') => `<div class="r2-blk ${cls}">${title ? `<div class="r2-blk__t">${title}</div>` : ''}${inner}</div>`
     if (loading && ['head', 'info', 'phrase', 'fold'].includes(s.pp)) return `<div class="w-hd r2-ph"><button class="tt-arr" data-unpick aria-label="Назад"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="w-logo r2-ph__av r2-sh"></span><span class="tt-hd2__t"><b>${n}</b><span class="w-cap">${t.name} · ${role}</span></span></div><div class="w-scroll"><div class="w-bd r2-pp"><span class="r2-sh r2-sh--b"></span><span class="r2-sh r2-sh--b"></span><div class="w-cap r2-pp__wait">Ищем игрока в базе Dota 2…</div></div></div>` + foot
     if (loading) return hd + `<div class="w-scroll"><div class="w-bd r2-pp">${blk('', `<div class="r2-pp__hero"><span class="w-logo r2-pp__av r2-sh"></span><div style="flex:1"><span class="r2-sh r2-sh--l"></span><span class="r2-sh r2-sh--l" style="width:80px"></span></div></div>`)}

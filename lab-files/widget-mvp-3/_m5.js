@@ -12,7 +12,7 @@
   // 9Class в данных нет — добавлен здесь, команда и цифры выдуманы (у трёх MVP — разные команды, дирижёр 23.10)
   if (!dota.some(p => p.nick === '9Class')) dota.push({ game: 'dota2', nick: '9Class', team: 'OG', week: { pts: 301, m: 6, kda: 6.2 }, month: { pts: 880, m: 16, kda: 5.9 } })
   const HQ = { pure: 1, '9class': 1, rue: 1 }, by = n => dota.find(p => p.nick.toLowerCase() === n)
-  dota.forEach(p => { if (HQ[p.nick.toLowerCase()]) p.hq = `/sandbox-public-2/site/img/players/${p.nick.toLowerCase()}.webp` })
+  dota.forEach(p => { if (HQ[p.nick.toLowerCase()]) p.hq = `/sandbox2/site/img/players/${p.nick.toLowerCase()}.webp` })
   const TOUR = by('pure'), MINE = ['Pure', 'rue'] // «в составе» — пример
   const nb = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), price = p => Math.round(p.month.pts * 1.25 / 10) * 10
   const views = o => { const tour = { tab: 'Турнир', what: 'MVP турнира', sub: 'BLAST SLAM VIII', p: TOUR, kda: p => p.month.kda }

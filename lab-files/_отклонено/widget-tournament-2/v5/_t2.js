@@ -149,7 +149,7 @@
   // Панель: как показать влияние — lines | chips | head | rank
   const nextImpact = (t, n, pn) => {
     const sc = SCHED[t.id] || { list: [] }, x = sc.list.find(r => r[1] === n || r[2] === n)
-    const top = `<div class="t2-nx__top"><b>${n}</b><span class="w-cap">ближайший матч</span>${LIVE ? `<a class="t2-go2" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener">К матчу ${ic.next}</a>` : `<button class="t2-nx__x" data-unpick aria-label="Закрыть">${ic.close}</button>`}</div>`
+    const top = `<div class="t2-nx__top"><b>${n}</b><span class="w-cap">ближайший матч</span>${LIVE ? `<a class="t2-go2" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener">К матчу ${ic.next}</a>` : `<button class="t2-nx__x" data-unpick aria-label="Закрыть">${ic.close}</button>`}</div>`
     if (!x) return `<div class="t2-nx">${top}<div class="t2-nx__w">${(sc.out && sc.out[n]) || 'Ближайший матч ещё не назначен'}</div></div>`
     const opp = x[1] === n ? x[2] : x[1], ow = oppWhere(t, opp), i = impact(t, n, x)
     const when = `<div class="t2-nx__w">${x[0] === 'live' ? (LIVE ? liveTag : '<span class="w-dot"></span>Сейчас') : x[0]} · против <b>${opp}</b>${ow ? ` <span class="w-cap">(${ow})</span>` : ''}</div>`
@@ -162,7 +162,7 @@
   // Панель v17–v20 (o.sheet): compact — компактно · sheet — шторка снизу с затемнением · float — всплывающая карточка · min — минимум
   const sheetPanel = (t, n, kind) => {
     const sc = SCHED[t.id] || { list: [] }, x = sc.list.find(r => r[1] === n || r[2] === n)
-    const link = x ? `<a class="t2-go2" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener">К матчу ${ic.next}</a>` : ''
+    const link = x ? `<a class="t2-go2" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener">К матчу ${ic.next}</a>` : ''
     const head = `<div class="t2-p__top"><b class="t2-p__n">${n}</b>${link}</div>`
     let body
     if (!x) body = `<div class="t2-p__line">${(sc.out && sc.out[n]) || 'Ближайший матч ещё не назначен'}</div>`

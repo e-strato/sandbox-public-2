@@ -84,7 +84,7 @@
   const лого = (id, size = 24, cls = '') => {
     const t = К[id]
     return t[1]
-      ? `<img class="h-lg ${cls}" style="--s:${size}px" src="/sandbox-public-2/site/img/teams/${t[1]}.png" alt="" />`
+      ? `<img class="h-lg ${cls}" style="--s:${size}px" src="/sandbox2/site/img/teams/${t[1]}.png" alt="" />`
       : `<span class="h-lg h-lg--mono ${cls}" style="--s:${size}px; --tc:${t[3]}">${t[2]}</span>`
   }
   const тег = g => `<span class="h-gt h-gt--${g}">${ИГРЫ[g]}</span>`

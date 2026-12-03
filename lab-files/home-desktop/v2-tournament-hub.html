@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Roboto+Condensed:wght@500..700&display=swap" />
-<link rel="stylesheet" href="/sandbox-public-2/site/styles.css" /><link rel="stylesheet" href="_home.css" />
+<link rel="stylesheet" href="/sandbox2/site/styles.css" /><link rel="stylesheet" href="_home.css" />
 <style>
 /* v2 «Турнир-хаб» — главная Dota 2 во время TI: центр экрана — сам турнир (стадии с датами, три действия), справа — что ещё идёт. */
 .t { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
@@ -134,7 +134,7 @@ const хаб = tr => {
   const [очки, цель] = ПРОГРЕСС[tr.id]
   const игроки = ИГРОКИ[tr.g]
   const пятёрка = [0, 1, 2, 3, 4].map(i => игроки[i]
-    ? `<span class="is-set" style="background-image:url(/sandbox-public-2/site/img/players/${игроки[i][0]}.${игроки[i][0] === '_silhouette' ? 'png' : 'webp'})"><em>${игроки[i][1]}</em></span>`
+    ? `<span class="is-set" style="background-image:url(/sandbox2/site/img/players/${игроки[i][0]}.${игроки[i][0] === '_silhouette' ? 'png' : 'webp'})"><em>${игроки[i][1]}</em></span>`
     : `<span class="is-empty">+</span>`).join('')
   const пары = tr.матчи.slice(0, 2)
   const пара = (m, ok) => {

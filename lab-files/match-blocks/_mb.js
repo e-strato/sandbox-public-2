@@ -12,7 +12,7 @@
   // 1. Старые блоки: старый скрипт рисует страницу 07.10 в скрытый корень — забираем сетку блоков под эфиром
   const старый = Object.assign(document.createElement('div'), { className: 'mp' }); старый.dataset.mpo = ''; старый.hidden = true
   document.body.append(старый)
-  await скрипт('/sandbox-public-2/lab-files/match-blocks/_old.js')
+  await скрипт('/sandbox2/lab-files/match-blocks/_old.js')
   const блоки = старый.querySelector('.mp5-grid')?.outerHTML || ''
   старый.remove()
 

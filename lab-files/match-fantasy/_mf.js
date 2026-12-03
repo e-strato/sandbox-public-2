@@ -24,18 +24,18 @@
 
   const п = (id) => { const [ник, pos, к, ovr, r, фото, очки, есть] = ИГРОКИ[id]; return { id, ник, pos, к, ovr, r, фото, очки, есть: !!есть } }
   const имя = (k) => КОМ[k][0], кор = (k) => КОМ[k][1]
-  const лого = (k, cls = '') => ЛОГО.has(k) ? `<img class="mf-lg ${cls}" src="/sandbox-public-2/site/img/teams/${k}.png" alt="" />` : `<span class="mf-lg mf-lg--mono ${cls}">${КОМ[k][3] || кор(k).slice(0, 3)}</span>`
+  const лого = (k, cls = '') => ЛОГО.has(k) ? `<img class="mf-lg ${cls}" src="/sandbox2/site/img/teams/${k}.png" alt="" />` : `<span class="mf-lg mf-lg--mono ${cls}">${КОМ[k][3] || кор(k).slice(0, 3)}</span>`
   const сила = (ovr) => (ovr >= 90 ? 'elite' : ovr >= 75 ? 'gold' : ovr >= 60 ? 'silver' : 'bronze')
-  const ава = (id, cls = '') => { const x = п(id); return `<img class="mf-ava ${x.фото ? '' : 'mf-ava--sil'} ${cls}" src="/sandbox-public-2/site/img/players/${x.фото ? x.фото + '.webp' : '_silhouette.png'}" alt="" />` }
+  const ава = (id, cls = '') => { const x = п(id); return `<img class="mf-ava ${x.фото ? '' : 'mf-ava--sil'} ${cls}" src="/sandbox2/site/img/players/${x.фото ? x.фото + '.webp' : '_silhouette.png'}" alt="" />` }
   // Мини-карта «Жетон» — разметка компонента сайта (как app.js [Состав]), обёртка .hg — стили сайта висят на ней
   const карта = (id, w = 120) => {
-    const x = п(id), маска = (cl, deco = '') => `<i class="logo-mask ${cl}" data-l="2"${deco} style="--logo: url('/sandbox-public-2/site/img/teams/${x.к}.png')"></i>`
+    const x = п(id), маска = (cl, deco = '') => `<i class="logo-mask ${cl}" data-l="2"${deco} style="--logo: url('/sandbox2/site/img/teams/${x.к}.png')"></i>`
     const spark = x.r === 'prism' || x.r === 'legend' ? '<i class="fx fx-spark" data-l="4"><b></b><b></b><b></b><b></b><b></b><b></b></i>' : ''
     return `<span class="hg"><span class="kc mk kc--${сила(x.ovr)} kc--${x.r} m3" data-tilt style="--w: ${w}px"><span class="kc__in"><span class="kc__face"><span class="mk-plate">${маска('mk-logo')}${маска('mk-logo mk-logo--a', ' data-deco="2"')}${маска('mk-logo mk-logo--b', ' data-deco="2"')}`
-      + `<i class="mk-pix" data-deco="1"></i><i class="mk-halo"></i><img class="ph${x.фото ? '' : ' ph--sil'}" data-l="5" src="/sandbox-public-2/site/img/players/${x.фото ? x.фото + '.webp' : '_silhouette.png'}" alt="${x.ник}" /><i class="mk-scan" data-deco="3"></i><i class="fx fx-shine" data-l="4"></i>${spark}`
+      + `<i class="mk-pix" data-deco="1"></i><i class="mk-halo"></i><img class="ph${x.фото ? '' : ' ph--sil'}" data-l="5" src="/sandbox2/site/img/players/${x.фото ? x.фото + '.webp' : '_silhouette.png'}" alt="${x.ник}" /><i class="mk-scan" data-deco="3"></i><i class="fx fx-shine" data-l="4"></i>${spark}`
       + `<span class="m3__band"><span class="m3__pos">P${x.pos}</span><span class="m3__nick">${x.ник}</span></span><span class="m3__foot"><b>${имя(x.к)}</b></span></span>`
       + `<svg class="mk-frame" viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true"><polygon points="14,1 159,1 159,181 140,199 1,199 1,14" /></svg>`
-      + `<span class="m3__tab"><img class="logo" src="/sandbox-public-2/site/img/teams/${x.к}.png" alt="" /></span><span class="m3__ovr"><b>${x.ovr}</b></span><i class="fx fx-glare"></i></span></span></span></span>`
+      + `<span class="m3__tab"><img class="logo" src="/sandbox2/site/img/teams/${x.к}.png" alt="" /></span><span class="m3__ovr"><b>${x.ovr}</b></span><i class="fx fx-glare"></i></span></span></span></span>`
   }
 
   // Время: от «сейчас» до старта и до закрытия состава, тикает (T — секунд до старта)

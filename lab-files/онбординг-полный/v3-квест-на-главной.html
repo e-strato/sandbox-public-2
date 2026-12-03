@@ -3,7 +3,7 @@
 <title>v3 · Квест новичка на живой главной</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..900;1,400..900&family=Archivo:wdth,wght@62..125,700..900&display=swap" />
-<link rel="stylesheet" href="/sandbox-public-2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
+<link rel="stylesheet" href="/sandbox2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
 <style>
 /* Онбординг v3 «Квест новичка на живой главной» (дирижёр 01.10, лаба «онбординг-полный»).
    Без мастера и стен: гость сразу на главной продукта. Справа внизу — док «Квест новичка» (5 заданий с наградами).
@@ -360,7 +360,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
               <div class="w-featured__team"><i class="team-logo team-logo--lg t-tun is-logo" title="Tundra Esports">TUN</i><b>Tundra Esports</b></div>
             </div>
             <div class="q3-pred" data-pred>
-              <div class="q3-pred__q"><i class="avatar" style="--img: url(/sandbox-public-2/site/img/players/pure.webp)"></i><p><b>Pure на карте 1: больше или меньше 8.5 очков?</b>Средний за 10 карт — 9.1 · Pure в твоей пятёрке</p></div>
+              <div class="q3-pred__q"><i class="avatar" style="--img: url(/sandbox2/site/img/players/pure.webp)"></i><p><b>Pure на карте 1: больше или меньше 8.5 очков?</b>Средний за 10 карт — 9.1 · Pure в твоей пятёрке</p></div>
               <div class="q3-pred__ml">
                 <button class="btn btn--quiet" type="button" data-pick="over">▲ Больше<em>62%</em></button>
                 <button class="btn btn--quiet" type="button" data-pick="under">▼ Меньше<em>38%</em></button>
@@ -475,10 +475,10 @@ const P = {
 }
 const CHEST = ['yatoro', 'c9', 'pure'], GIFT = ['taki', 'izdu'], ALL = [...CHEST, ...GIFT]
 const card = (id, isNew) => {
-  const p = P[id], img = (c) => p.ph ? `<img class="player-card__ph${c}" src="/sandbox-public-2/site/img/players/${p.ph}.webp" alt="${c ? '' : p.nick}"${c ? ' aria-hidden="true"' : ''} />` : ''
+  const p = P[id], img = (c) => p.ph ? `<img class="player-card__ph${c}" src="/sandbox2/site/img/players/${p.ph}.webp" alt="${c ? '' : p.nick}"${c ? ' aria-hidden="true"' : ''} />` : ''
   return `<div data-tilt class="player-card player-card--f player-card--${p.tier} player-card--${p.rar}${isNew ? ' is-new' : ''}"><div class="player-card__in"><div class="player-card__body"></div>
     <div class="player-card__f-art"><i class="player-card__shine"></i><i class="player-card__spark"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="player-card__big">${p.ovr}</span>${p.ph ? img('') : '<span class="player-card__ph player-card__ph--none"></span>'}</div>
-    ${img(' player-card__ph--pop')}<div class="player-card__f-info"><b class="player-card__rarity">${p.R}</b><div class="player-card__f-ic">${p.h.map((h, i) => `<span${i === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox-public-2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
+    ${img(' player-card__ph--pop')}<div class="player-card__f-info"><b class="player-card__rarity">${p.R}</b><div class="player-card__f-ic">${p.h.map((h, i) => `<span${i === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
     <div class="player-card__f-team"><i class="player-card__flag player-card__flag--${p.flag}"></i><span>${p.team} · <b>POS ${p.pos}</b></span></div></div>
     <div class="player-card__f-strip"><b class="player-card__f-nick">${p.nick}</b><span class="player-card__ovr"><b>${p.ovr}</b><small>OVR</small></span></div><i class="player-card__glare"></i></div></div>`
 }
@@ -528,7 +528,7 @@ function draw() {
   let fr = $('iframe', art)
   if (want && (!fr || fr.dataset.mode !== want)) {
     fr?.remove(); fr = document.createElement('iframe'); fr.dataset.mode = want; fr.title = 'Стартовый сундук'; fr.tabIndex = -1
-    fr.className = want === 'mini' ? 'is-mini' : ''; fr.src = `/sandbox-public-2/site/chest.html?form=chest&type=legend&${want === 'mini' ? 'mini' : 'embed'}`; art.prepend(fr)
+    fr.className = want === 'mini' ? 'is-mini' : ''; fr.src = `/sandbox2/site/chest.html?form=chest&type=legend&${want === 'mini' ? 'mini' : 'embed'}`; art.prepend(fr)
   }
   if (!want && fr) fr.remove()
   const opened = S.chest === 'opened'
@@ -540,7 +540,7 @@ function draw() {
   $('[data-guar]').hidden = $('[data-odds]').hidden = opened
   $('[data-chest-cta]').hidden = opened || S.step === 2
   // Пятёрка
-  const row = (id, cap) => { const p = P[id]; return `<li class="${S.five ? '' : 'is-empty'}"><i class="avatar"${p.ph ? ` style="--img: url(/sandbox-public-2/site/img/players/${p.ph}.webp)"` : ''}>${p.ph ? '' : p.nick[0].toUpperCase()}${cap ? '<b class="w-lineup__cap" title="Капитан">C</b>' : ''}</i><span><b>${p.nick}</b><small>${p.st} · ${p.R} · ${p.team}</small></span><em class="is-off">18:00</em>${cap ? `<div class="q3-coach${S.coach ? ' is-on' : ''}" data-coach><b>C — капитан: его очки ×1,5.</b> Поставили 9Class — у него самый высокий рейтинг. Поменять — нажми на другого игрока.<br /><button class="btn btn--sm" type="button" data-coach-ok>Ясно</button></div>` : ''}</li>` }
+  const row = (id, cap) => { const p = P[id]; return `<li class="${S.five ? '' : 'is-empty'}"><i class="avatar"${p.ph ? ` style="--img: url(/sandbox2/site/img/players/${p.ph}.webp)"` : ''}>${p.ph ? '' : p.nick[0].toUpperCase()}${cap ? '<b class="w-lineup__cap" title="Капитан">C</b>' : ''}</i><span><b>${p.nick}</b><small>${p.st} · ${p.R} · ${p.team}</small></span><em class="is-off">18:00</em>${cap ? `<div class="q3-coach${S.coach ? ' is-on' : ''}" data-coach><b>C — капитан: его очки ×1,5.</b> Поставили 9Class — у него самый высокий рейтинг. Поменять — нажми на другого игрока.<br /><button class="btn btn--sm" type="button" data-coach-ok>Ясно</button></div>` : ''}</li>` }
   const empty = (n) => `<li class="is-empty"><i class="avatar">${n}</i><span><b>Пусто</b><small>${n < 4 ? 'Кор' : 'Саппорт'} · позиция ${n === 3 ? '3' : n < 3 ? '1–2' : '4–5'}</small></span><em class="is-off">—</em></li>`
   $('[data-five-core]').innerHTML = S.five ? ['yatoro', 'pure', 'taki'].map((id) => row(id)).join('') : [1, 2, 3].map(empty).join('')
   $('[data-five-sup]').innerHTML = S.five ? row('c9', true) + row('izdu') : [4, 5].map(empty).join('')

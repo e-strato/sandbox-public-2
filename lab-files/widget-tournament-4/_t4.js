@@ -130,7 +130,7 @@
     const own = ctxMatch(t, s) || (s.ctx && !s.ctx.b && pending(t, s.ctx.a)), ms = all.filter(live).sort((a, b) => (b === own) - (a === own))
     if (!ms.length) return ''
     if (s.opt.now === 'hero') return `<div class="t4-now t4-now--hero">${ms.map(m => heroCard(t, s, m, 'a', m === own)).join('')}</div>`
-    return `<div class="t4-now">${ms.map(m => `<a class="t4-now__r ${m === own ? 'is-own' : ''}" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener">${chip('live')}${tlogo(m.a)}<span class="t4-nm">${m.a}</span><span class="t4-cap">—</span>${tlogo(m.b)}<span class="t4-nm">${m.b}</span>${ic.next}</a>`).join('')}</div>` }
+    return `<div class="t4-now">${ms.map(m => `<a class="t4-now__r ${m === own ? 'is-own' : ''}" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener">${chip('live')}${tlogo(m.a)}<span class="t4-nm">${m.a}</span><span class="t4-cap">—</span>${tlogo(m.b)}<span class="t4-nm">${m.b}</span>${ic.next}</a>`).join('')}</div>` }
   const mk = (s, n) => s.ctx && (n === s.ctx.a ? 'a' : n === s.ctx.b ? 'b' : '')
   // Таблица; prev — места до «если победит» (для стрелок ↑↓)
   const table = (t, s, rows, prev) => { const mark = s.opt.mark || 'bg'
@@ -146,7 +146,7 @@
   // Табло матча — команды, LIVE, вердикт каждой; v6 — сверху для фокусного матча, v9 — внизу ссылкой на каждый идущий
   const heroCard = (t, s, m, tag = 'div', own = false) => { const side = n => { const x = stakes(t, n, m), k = mk(s, n)
       return `<div class="t4-hero__s" ${tag === 'div' ? `data-team="${n}"` : ''}><span class="t4-hero__n">${tlogo(n)}<b class="t4-nm">${n}</b></span>${x ? vd(x) : ''}${k ? `<i class="t4-cd t4-cd--${k}"></i>` : ''}</div>` }
-    return `<${tag} class="t4-hero ${own ? 'is-own' : ''}" ${tag === 'a' ? 'href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener"' : ''}>${side(m.a)}<div class="t4-hero__c">${chip(tag === 'a' ? 'live' : m.when)}<span class="t4-cap">${(m.stage || m.round || '').split(' · ')[0]}</span></div>${side(m.b)}</${tag}>` }
+    return `<${tag} class="t4-hero ${own ? 'is-own' : ''}" ${tag === 'a' ? 'href="/sandbox2/site/match-page.html" target="_blank" rel="noopener"' : ''}>${side(m.a)}<div class="t4-hero__c">${chip(tag === 'a' ? 'live' : m.when)}<span class="t4-cap">${(m.stage || m.round || '').split(' · ')[0]}</span></div>${side(m.b)}</${tag}>` }
   const hero = (t, s) => { const m = s.opt.stakes === 'hero' && t.fmt !== 'bracket' && focus(t, s); return m ? heroCard(t, s, m) : '' }
   // «Если победит»: Сейчас · победа одной · победа другой — таблица пересчитана, у сдвинутых стрелки
   const whatIf = (t, s, rows) => { const m = ctxMatch(t, s)
@@ -264,7 +264,7 @@
     const side = (n, r) => `<span class="t4-dk__s ${r ? 'is-r' : ''}" title="${n}">${tlogo(n, 't4-lg t4-lg--36')}<span class="t4-dk__n">${outcome(t, n, m)}</span></span>`
     const what = s.ctx && s.ctx.b ? 'Открытый матч' : isLive(s, m) ? (ms.length > 1 ? 'Идут сейчас' : 'Идёт сейчас') : 'Ближайший матч'
     const note = { pills: ' · место после матча: ✓ победа, ✕ поражение', phrase: '', scen: ' · места после матча' }[s.opt.dockStyle] ?? ' · места после матча'
-    const body = s.opt.dockStyle ? dockBody(t, s, m) : `<a class="t4-dk__m" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener">${side(m.a)}<span class="t4-dk__c">${chip(isLive(s, m) ? 'live' : m.when)}</span>${side(m.b, 1)}</a>`
+    const body = s.opt.dockStyle ? dockBody(t, s, m) : `<a class="t4-dk__m" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener">${side(m.a)}<span class="t4-dk__c">${chip(isLive(s, m) ? 'live' : m.when)}</span>${side(m.b, 1)}</a>`
     const hchip = s.opt.dockStyle === 'phrase' ? (m.sa != null ? `<b class="t4-cap">${m.sa}:${m.sb}</b>` : chip(isLive(s, m) ? 'live' : m.when)) : ''
     const tip = { pills: '✓ — место после победы, ✕ — после поражения. Цвет — зона', scen: 'Места обеих команд, если победит одна или другая' }[s.opt.dockStyle] || ''
     if (s.opt.air) { const sw = s.opt.switch || 'arrows', many = ms.length > 1, title = many ? `<span class="t4-dk__t">${what}</span>` : ''
@@ -293,7 +293,7 @@
   const dockBody = (t, s, m) => { const st = s.opt.dockStyle, mini = n => tlogo(n, 't4-lg')
     const L = n => `<span class="t4-dkl" title="${n}">${tlogo(n, 't4-lg t4-lg--44')}</span>`
     const mid = `<span class="t4-dk__c">${m.sa != null ? `<b class="t4-dk__sc">${m.sa}:${m.sb}</b>` : chip(isLive(s, m) ? 'live' : m.when)}</span>`
-    const link = inner => `<a class="t4-dk__m t4-dk--${st}" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener">${inner}</a>`
+    const link = inner => `<a class="t4-dk__m t4-dk--${st}" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener">${inner}</a>`
     if (st === 'match') { // строка матча; наведение / тап по команде — раскрывается, соперник — маленький логотип (наведи — переключится)
       const side = (n, r) => { const x = stakes(t, n, m), rows = rowsOf(t, n), now = rows ? rows.findIndex(q => q[0] === n) + 1 : 0
         const cur = now ? zoneOf(t, now) : null, to = (y, lose) => y.p ? (lose && y.z !== cur ? zoneName(t, y.z) : `${y.p}-е`) : y.text
@@ -301,7 +301,7 @@
         const ride = s.opt.fx === 'ride' // Win / Lose едут на краю шторки — живут внутри неё
         const tone = x && { up: 'rgba(34,197,94,.16)', mid: 'rgba(245,158,11,.16)', down: 'rgba(239,68,68,.16)' }[x.win.z] // цвет подложки — зона после победы (slide tone)
         return `<span class="t4-mx__s ${r ? 'is-r' : ''}" tabindex="0" ${tone ? `style="--tone:${tone}"` : ''}><i class="t4-mx__wp">${ride ? oc : ''}</i>${tlogo(n, 't4-lg t4-lg--28')}<span class="t4-mx__n"><b class="t4-nm">${n}</b>${now ? `<span class="t4-mx__w">${now}-е место</span>` : ''}</span>${ride ? '' : oc}</span>` }
-      return `<div class="t4-mx" data-fx="${s.opt.fx || 'grow'}" ${s.opt.fxv ? `data-fxv="${s.opt.fxv}"` : ''} ${s.opt.fxFull ? 'data-full' : ''}>${side(m.a)}<a class="t4-mx__c" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener">${m.sa != null ? `<b class="t4-dk__sc">${m.sa}:${m.sb}</b>` : chip(isLive(s, m) ? 'live' : m.when)}</a>${side(m.b, 1)}</div>` }
+      return `<div class="t4-mx" data-fx="${s.opt.fx || 'grow'}" ${s.opt.fxv ? `data-fxv="${s.opt.fxv}"` : ''} ${s.opt.fxFull ? 'data-full' : ''}>${side(m.a)}<a class="t4-mx__c" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener">${m.sa != null ? `<b class="t4-dk__sc">${m.sa}:${m.sb}</b>` : chip(isLive(s, m) ? 'live' : m.when)}</a>${side(m.b, 1)}</div>` }
     if (st === 'pills') { // места кружками под логотипом: ✓ после победы, ✕ после поражения, цвет — зона
       const pp = n => { const x = stakes(t, n, m); if (!x) return ''; const v = o => o.p ? o.p + '-е' : o.text
         return `<span class="t4-pp"><i class="t4-pp--${ztone(x.win.z)}">✓ ${v(x.win)}</i><i class="t4-pp--${ztone(x.lose.z)}">✕ ${v(x.lose)}</i></span>` }
@@ -328,7 +328,7 @@
     return `<div class="t4-ov" data-unpick></div><div class="t4-card">
       <div class="t4-card__top">${tlogo(n, 't4-lg t4-lg--40')}<span class="t4-card__n"><b>${n}</b>${tm.rank ? `<span class="t4-cap">#${tm.rank} в мире</span>` : ''}</span>${tm.form ? `<span class="t4-form">${[...tm.form].map(c => `<i class="${c}"></i>`).join('')}</span>` : ''}</div>
       ${where ? `<div class="t4-card__l">${where}${zt ? ' — ' + zt : ''}</div>` : ''}
-      ${x ? `<div class="t4-card__m">${chip(x.when)}<span class="t4-nm">против <b>${x.a === n ? x.b : x.a}</b></span><a class="t4-ib t4-go" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener" aria-label="К матчу">${ic.next}</a></div><div class="t4-cap">${x.stage}</div>` : ''}
+      ${x ? `<div class="t4-card__m">${chip(x.when)}<span class="t4-nm">против <b>${x.a === n ? x.b : x.a}</b></span><a class="t4-ib t4-go" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener" aria-label="К матчу">${ic.next}</a></div><div class="t4-cap">${x.stage}</div>` : ''}
       ${s.opt.stakes === 'card' ? cardStakes(t, s, n) : ''}</div>` }
   // В карточке — что на кону в ближайшем матче: вердикт и куда при победе / поражении
   const cardStakes = (t, s, n) => { const c = ctxMatch(t, s), m = c && (c.a === n || c.b === n) ? c : pending(t, n), x = m && stakes(t, n, m); if (!x) return ''

@@ -1,5 +1,5 @@
 /* Общее для разбора «карточка-v3»: страница варианта, карта (наклон, оборот), слои редкости, раскадровка, оборот.
-   Цвета — токены сайта (/sandbox-public-2/site/styles.css :root): --c-tier-*, --c-rarity-*, --c-stat-*, --c-card-ink*.
+   Цвета — токены сайта (/sandbox2/site/styles.css :root): --c-tier-*, --c-rarity-*, --c-stat-*, --c-card-ink*.
    Размеры карты — в em: 22em × 30.8em (5:7), 1em = ширина / 22. Вариант задаёт --shape (clip-path) и --r (скругление). */
 
 @property --drift { syntax: '<percentage>'; inherits: true; initial-value: 0%; }

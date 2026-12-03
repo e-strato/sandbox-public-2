@@ -13,9 +13,9 @@
     prx: ['f0rsakeN', 'something', 'd4v41', 'Jinggg', 'mindfreak'], loud: ['Less', 'cauanzin', 'tuyz', 'Saadhak', 'pANcada'],
   }
   const ГЕРОИ = ['terrorblade', 'morphling', 'mars', 'hoodwink', 'tusk', 'faceless_void', 'lycan', 'beastmaster', 'rubick']
-  const герой = (i) => `<img class="x-hero" src="/sandbox-public-2/site/img/heroes/${ГЕРОИ[i % 9]}.webp" alt="" />`
+  const герой = (i) => `<img class="x-hero" src="/sandbox2/site/img/heroes/${ГЕРОИ[i % 9]}.webp" alt="" />`
   const фото = { Yatoro: 'yatoro', rue: 'rue', Pure: 'pure', '9Class': '9class' }
-  const ава = (n) => `<img class="x-ava" src="/sandbox-public-2/site/img/players/${фото[n] ? фото[n] + '.webp' : '_silhouette.png'}" alt="" />`
+  const ава = (n) => `<img class="x-ava" src="/sandbox2/site/img/players/${фото[n] ? фото[n] + '.webp' : '_silhouette.png'}" alt="" />`
   const игроки = (id) => ИГРОКИ[id] || ['Игрок 1', 'Игрок 2', 'Игрок 3', 'Игрок 4', 'Игрок 5']
   const кольцо = (p, t) => `<span class="x-ring" style="--p:${p}"><b>${p}%</b><small>${t}</small></span>`
   const точки = (s) => `<span class="r-form">${[...s].map((c) => `<i class="${c === 'W' ? 'w' : 'l'}"></i>`).join('')}</span>`

@@ -180,7 +180,7 @@
   // Панель: как показать влияние — lines | chips | head | rank
   const nextImpact = (t, n, pn) => {
     const sc = SCHED[t.id] || { list: [] }, x = sc.list.find(r => r[1] === n || r[2] === n)
-    const top = `<div class="t2-nx__top"><b>${n}</b><span class="w-cap">ближайший матч</span>${LIVE ? `<a class="t2-go2" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener">К матчу ${ic.next}</a>` : `<button class="t2-nx__x" data-unpick aria-label="Закрыть">${ic.close}</button>`}</div>`
+    const top = `<div class="t2-nx__top"><b>${n}</b><span class="w-cap">ближайший матч</span>${LIVE ? `<a class="t2-go2" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener">К матчу ${ic.next}</a>` : `<button class="t2-nx__x" data-unpick aria-label="Закрыть">${ic.close}</button>`}</div>`
     if (!x) return `<div class="t2-nx">${top}<div class="t2-nx__w">${(sc.out && sc.out[n]) || 'Ближайший матч ещё не назначен'}</div></div>`
     const opp = x[1] === n ? x[2] : x[1], ow = oppWhere(t, opp), i = impact(t, n, x)
     const when = `<div class="t2-nx__w">${x[0] === 'live' ? (LIVE ? liveTag : '<span class="w-dot"></span>Сейчас') : x[0]} · против <b>${opp}</b>${ow ? ` <span class="w-cap">(${ow})</span>` : ''}</div>`
@@ -200,7 +200,7 @@
   // blur — шторка с размытием (v23) · bigtime — карточка с крупным временем (v24). Все — поверх затемнения, тап мимо закрывает.
   const sheetPanel = (t, n, kind) => {
     const sc = SCHED[t.id] || { list: [] }, x = sc.list.find(r => r[1] === n || r[2] === n)
-    const link = x ? `<a class="t2-go2" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener">К матчу ${ic.next}</a>` : ''
+    const link = x ? `<a class="t2-go2" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener">К матчу ${ic.next}</a>` : ''
     const head = `<div class="t2-p__top"><b class="t2-p__n">${n}</b>${link}</div>`
     const nums = i => `<div class="t2-rk t2-p__rk"><div><span class="w-cap">сейчас</span><b>${i.now}</b></div><div><span class="w-cap">победа</span><b class="t2-rk--up">${i.up}</b></div><div><span class="w-cap">поражение</span><b class="t2-rk--${i.risk}">${i.dn}</b></div></div>`
     let body = '', top = head
@@ -225,12 +225,12 @@
       let top2
       if (WHEN === 'big') top2 = `<div class="t2-big">${bigWhen(x[0])}${link}</div>${vs}`
       // v27: вместо «К матчу» — стрелка-кнопка 32×32 в правом верхнем углу (как кнопки шапки), плашка «когда» той же высоты
-      else if (WHEN === 'chip') top2 = `<div class="t2-p__top">${chipWhen(x[0]).replace('t2-chip ', 't2-chip t2-chip--32 ')}<a class="tt-arr t2-go3" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener" aria-label="К матчу">${ic.next}</a></div>${vs}`
+      else if (WHEN === 'chip') top2 = `<div class="t2-p__top">${chipWhen(x[0]).replace('t2-chip ', 't2-chip t2-chip--32 ')}<a class="tt-arr t2-go3" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener" aria-label="К матчу">${ic.next}</a></div>${vs}`
       else top2 = `<div class="t2-p__top"><b class="t2-p__n">${n}</b>${link}</div><div class="t2-p__line">${chipWhen(x[0])}<span class="t2-p__opp">против <b>${opp}</b></span></div>`
       // compact (v28): всё в две строки — «когда · против соперника» и места одной строкой
       if (WHEN === 'compact') return `<div class="t2-ov" data-unpick></div><div class="t2-p t2-p--anchor"><div class="t2-p__top">${chipWhen(x[0])}<span class="t2-p__opp t2-p__opp--fg">против <b>${opp}</b></span>${link}</div>
         <div class="t2-p__mini">сейчас <b>${i.now}</b> · победа <b class="t2-rk--up">${i.up}</b> · поражение <b class="t2-rk--${i.risk}">${i.dn}</b></div></div>`
-      const go = `<a class="tt-arr t2-go3" href="/sandbox-public-2/site/match-page.html" target="_blank" rel="noopener" aria-label="К матчу">${ic.next}</a>`
+      const go = `<a class="tt-arr t2-go3" href="/sandbox2/site/match-page.html" target="_blank" rel="noopener" aria-label="К матчу">${ic.next}</a>`
       if (RF === 'profile') return `<div class="t2-ov" data-unpick></div><div class="t2-p t2-p--anchor t3-prof">
         <div class="t2-p__top"><span class="t3-prof__n"><b>${n}</b><span class="w-cap">#${rankOf(n)} в мире</span></span>${dots5(n)}</div>
         <div class="t3-prof__m">${chipWhen(x[0])}<span class="t2-p__opp">против <b>${opp}</b></span>${go}</div>

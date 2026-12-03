@@ -84,7 +84,7 @@
   // Прошлые прогнозы этой серии: что выбрал зритель (условно — первый вариант) и угадал ли
   const прошлые = (g, i) => Array.from({ length: i }, (_, j) => стадия(g, j)).filter((s) => s.п).map((s) => ({ ...s, угадал: s.п.ок === 0 }))
   const очки = (g, i) => прошлые(g, i).reduce((s, x) => s + (x.угадал ? x.п.н : 0), 0)
-  const картинка = (g, s, j) => (g === 'dota' && s.п.гер ? `<img class="ms-hero" src="/sandbox-public-2/site/img/heroes/${ГЕРОИ[s.п.гер[j]]}.webp" alt="" />` : '')
+  const картинка = (g, s, j) => (g === 'dota' && s.п.гер ? `<img class="ms-hero" src="/sandbox2/site/img/heroes/${ГЕРОИ[s.п.гер[j]]}.webp" alt="" />` : '')
 
   // Ответы: выбор зрителя хранится в виджете (data-pick), клик по варианту — отметить
   const ответы = (g, s, выбор, кл = '') => `<div class="ms-opts ${кл}" data-n="${s.п.o.length}">${s.п.o.map((o, j) => `<button type="button" class="ms-opt ${выбор === j ? 'is-on' : ''}" data-pick="${j}">${картинка(g, s, j)}<span>${o}</span>${выбор === j ? '<i>✓</i>' : ''}</button>`).join('')}</div>`

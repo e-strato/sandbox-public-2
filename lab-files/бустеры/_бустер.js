@@ -31,10 +31,10 @@ const cardHTML = (c, i) => `
   <div class="cs__front"><div class="player-card player-card--f player-card--${c.tier} player-card--${c.rar}"><div class="player-card__in">
     <div class="player-card__body"></div>
     <div class="player-card__f-art"><i class="player-card__shine"></i><i class="player-card__spark"><b></b><b></b><b></b><b></b><b></b><b></b></i>
-      <span class="player-card__big">${c.ovr}</span><img class="player-card__ph" src="/sandbox-public-2/site/img/players/${c.img}.webp" alt="${c.nick}" /></div>
-    <img class="player-card__ph player-card__ph--pop" src="/sandbox-public-2/site/img/players/${c.img}.webp" alt="" aria-hidden="true" />
+      <span class="player-card__big">${c.ovr}</span><img class="player-card__ph" src="/sandbox2/site/img/players/${c.img}.webp" alt="${c.nick}" /></div>
+    <img class="player-card__ph player-card__ph--pop" src="/sandbox2/site/img/players/${c.img}.webp" alt="" aria-hidden="true" />
     <div class="player-card__f-info"><b class="player-card__rarity">${RAR[c.rar].ru}</b>
-      <div class="player-card__f-ic">${c.heroes.map((h, k) => `<span${k === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox-public-2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
+      <div class="player-card__f-ic">${c.heroes.map((h, k) => `<span${k === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
       <div class="player-card__f-team"><i class="player-card__flag player-card__flag--${c.flag}"></i><span>${c.team} · <b>POS ${c.pos}</b></span></div></div>
     <div class="player-card__f-strip"><b class="player-card__f-nick">${c.nick}</b><span class="player-card__ovr"><b>${c.ovr}</b><small>OVR</small></span></div>
     <i class="player-card__glare"></i></div></div></div></div>

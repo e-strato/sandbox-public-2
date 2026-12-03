@@ -1,4 +1,4 @@
-/* Лаба «Раскрытая строка матча» — общее. Строка — стили сайта (/sandbox-public-2/site/styles.css [=== Match Center ===], .mx-x), здесь только
+/* Лаба «Раскрытая строка матча» — общее. Строка — стили сайта (/sandbox2/site/styles.css [=== Match Center ===], .mx-x), здесь только
    страница лабы и само раскрытие (.rx-*). Вариант — body[data-v]. Телефон — тот же container query «mx» (до 700px), что на сайте.
    Выделение — фоном и рамкой целиком, без боковых полос; капса нет. */
 body { margin: 0; background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font); }

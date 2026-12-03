@@ -9,7 +9,7 @@
    Данные — общие (_сайт.js, ../страница-игрока/_игрок.js); заголовки материалов, изменения цен и индекс рынка — условные. */
 (() => {
   const { лого, моно, логоИли, картаF, ИГРОКИ, РЕДКОСТЬ, ТУРНИРЫ, ГАЛЕРЕЯ, СУНДУКИ, ШАГИ } = САЙТ.h
-  const фото = (ид) => `/sandbox-public-2/site/img/players/${ИГРОКИ[ид].фото || '_silhouette.png'}`
+  const фото = (ид) => `/sandbox2/site/img/players/${ИГРОКИ[ид].фото || '_silhouette.png'}`
   const цена = (n) => `<span class="a-gc__price"><i></i><b>${n.toLocaleString('ru')}</b></span>`
   const КОМАНДА = { PV: 'pv', TUN: 'tun', TS: 'ts', FLC: 'flc' }
   const ИМЯ_КОМАНДЫ = { PV: 'PARIVISION', TUN: 'Tundra Esports', TS: 'Team Spirit', FLC: 'Team Falcons' }

@@ -3,7 +3,7 @@
 <title>Онбординг · v2 Путь новичка</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..900;1,400..900&family=Archivo:wdth,wght@62..125,700..900&display=swap" />
-<link rel="stylesheet" href="/sandbox-public-2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
+<link rel="stylesheet" href="/sandbox2/site/styles.css" /><link rel="stylesheet" href="../кадр.css" />
 <style>
 /* Лаба «онбординг-полный», v2 «Путь новичка» (Claude-B, 01.10).
    Онбординг как маршрут: слева тропа из 8 узлов (у каждого награда), справа сцена шага, один вопрос на экран.
@@ -455,7 +455,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
             </div>
           </div>
           <div data-sub="1" hidden>
-            <div class="pn-qtext"><i class="avatar" style="--img: url(/sandbox-public-2/site/img/players/pure.webp)"></i><p>Pure наберёт больше 8.5 очков за карту?<small>Средний за 10 карт — 9.1</small></p></div>
+            <div class="pn-qtext"><i class="avatar" style="--img: url(/sandbox2/site/img/players/pure.webp)"></i><p>Pure наберёт больше 8.5 очков за карту?<small>Средний за 10 карт — 9.1</small></p></div>
             <div class="pn-big" data-pick="1">
               <button class="pn-opt" type="button" aria-pressed="false"><i class="pn-arrow">▲</i><b>Больше</b><em>62% игроков</em></button>
               <button class="pn-opt" type="button" aria-pressed="false"><i class="pn-arrow">▼</i><b>Меньше</b><em>38% игроков</em></button>
@@ -559,11 +559,11 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
 
   // Карта F — разметка компонента сайта (blocks/shared/card-f.html)
   const картаF = (p) => {
-    const ph = p.фото ? `<img class="player-card__ph" src="/sandbox-public-2/site/img/players/${p.фото}.webp" alt="${p.ник}" />` : '<span class="player-card__ph player-card__ph--none"></span>'
-    const pop = p.фото ? `<img class="player-card__ph player-card__ph--pop" src="/sandbox-public-2/site/img/players/${p.фото}.webp" alt="" aria-hidden="true" />` : ''
+    const ph = p.фото ? `<img class="player-card__ph" src="/sandbox2/site/img/players/${p.фото}.webp" alt="${p.ник}" />` : '<span class="player-card__ph player-card__ph--none"></span>'
+    const pop = p.фото ? `<img class="player-card__ph player-card__ph--pop" src="/sandbox2/site/img/players/${p.фото}.webp" alt="" aria-hidden="true" />` : ''
     return `<div data-tilt class="player-card player-card--f player-card--${p.tier} player-card--${p.r}"><div class="player-card__in"><div class="player-card__body"></div>
       <div class="player-card__f-art"><i class="player-card__shine"></i><i class="player-card__spark"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="player-card__big">${p.ovr}</span>${ph}</div>${pop}
-      <div class="player-card__f-info"><b class="player-card__rarity">${RU[p.r]}</b><div class="player-card__f-ic">${p.герои.map((h, i) => `<span${i === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox-public-2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
+      <div class="player-card__f-info"><b class="player-card__rarity">${RU[p.r]}</b><div class="player-card__f-ic">${p.герои.map((h, i) => `<span${i === 2 ? ' class="player-card__hero--best"' : ''}><img src="/sandbox2/site/img/heroes/${h}.webp" alt="" /></span>`).join('')}</div>
       <div class="player-card__f-team"><i class="player-card__flag player-card__flag--${p.флаг}"></i><span>${p.тег} · <b>POS ${p.pos}</b></span></div></div>
       <div class="player-card__f-strip"><b class="player-card__f-nick">${p.ник}</b><span class="player-card__ovr"><b>${p.ovr}</b><small>OVR</small></span></div><i class="player-card__glare"></i></div></div>` }
 
@@ -675,7 +675,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
       const [k, m] = команда()
       $('[data-guar]').innerHTML = `<i class="team-logo t-${k}${k === 'xip' ? '' : ' is-logo'}">${m}</i>Гарантия: <b>игрок ${команда()[2]}</b>`
       const fr = $('[data-chest]')
-      if (S.sub === 0 && !fr.getAttribute('src') && (!КАДР || КАДР === 4)) fr.src = '/sandbox-public-2/site/chest.html?form=chest&type=legend&embed'
+      if (S.sub === 0 && !fr.getAttribute('src') && (!КАДР || КАДР === 4)) fr.src = '/sandbox2/site/chest.html?form=chest&type=legend&embed'
     },
     4: () => { if (S.sub === 1) $('[data-q2]').textContent = `Сколько игроков ${команда()[2]}?` },
     5: () => renderHero(),
@@ -714,7 +714,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
     const p = S.cap || ИГРОКИ['9class']
     $('[data-step="5"] h2').textContent = `Герой на карту ${p.ник}`
     const slot = $('[data-step="5"] .pn-hero > :first-child'); slot.outerHTML = картаF(p)
-    $('[data-heroes]').innerHTML = p.герои.map((h, i) => `<button class="pn-h" type="button" role="radio" aria-checked="${S.hero === h}" data-h="${h}" data-b="${БОНУС[i][0]}"><img src="/sandbox-public-2/site/img/heroes/${h}.webp" alt="" /><span><b>${ГЕРОЙ[h]}</b><small>${БОНУС[i][1]}</small></span><em>+${БОНУС[i][0]}%</em></button>`).join('')
+    $('[data-heroes]').innerHTML = p.герои.map((h, i) => `<button class="pn-h" type="button" role="radio" aria-checked="${S.hero === h}" data-h="${h}" data-b="${БОНУС[i][0]}"><img src="/sandbox2/site/img/heroes/${h}.webp" alt="" /><span><b>${ГЕРОЙ[h]}</b><small>${БОНУС[i][1]}</small></span><em>+${БОНУС[i][0]}%</em></button>`).join('')
     tilt()
   }
   $('[data-heroes]').addEventListener('click', (e) => { const b = e.target.closest('.pn-h'); if (!b) return
@@ -795,7 +795,7 @@ body { background: var(--c-ui-bg); color: var(--c-text); font-family: var(--font
 
   // Наклон и блик карт — кодом сайта (app.js подключаем один раз; новые карты — window.tilt)
   function tilt() { $$('.player-card[data-tilt]:not([data-t-on])').forEach((c) => { if (!window.tilt) return; c.dataset.tOn = ''; window.tilt(c) }) }
-  const sc = document.createElement('script'); sc.src = '/sandbox-public-2/site/app.js'; sc.onload = () => $$('.player-card[data-tilt]').forEach((c) => { c.dataset.tOn = '' }); document.body.append(sc)
+  const sc = document.createElement('script'); sc.src = '/sandbox2/site/app.js'; sc.onload = () => $$('.player-card[data-tilt]').forEach((c) => { c.dataset.tOn = '' }); document.body.append(sc)
 
   // Кадр раскадровки: состояние сразу, без анимаций
   const КАДРЫ = [

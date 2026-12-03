@@ -12,7 +12,7 @@
     yg: ['Yangon Galacticos', 'yg'], vit: ['Team Vitality', 0, 'VIT'], mgz: ['The MongolZ', 0, 'MGZ'], fnc: ['Fnatic', 0, 'FNC'], blg: ['Bilibili Gaming', 0, 'BLG'],
     onic: ['ONIC', 0, 'ON'], evos: ['EVOS', 0, 'EV'], xip: ['Xipto Esports', 0, 'XIP'], ive: ['Ivory', 0, 'IVR'],
   }
-  const лого = (id, cls = '') => { const t = К[id]; return t[1] ? `<img class="r-lg ${cls}" src="/sandbox-public-2/site/img/teams/${t[1]}.png" alt="" />` : `<span class="r-lg r-lg--mono ${cls}">${t[2]}</span>` }
+  const лого = (id, cls = '') => { const t = К[id]; return t[1] ? `<img class="r-lg ${cls}" src="/sandbox2/site/img/teams/${t[1]}.png" alt="" />` : `<span class="r-lg r-lg--mono ${cls}">${t[2]}</span>` }
   const имя = id => К[id][0]
   const тег = g => `<span class="r-gt">${ИГРЫ[g]}</span>`
   const точки = s => `<span class="r-form">${[...s].map(c => `<i class="${c === 'W' ? 'w' : 'l'}"></i>`).join('')}</span>`
@@ -48,7 +48,7 @@
     const встречи = `<div class="r-chance"><span>${а} <b>3</b></span><div class="r-bar"><i style="--p:60%"></i></div><span><b>2</b> ${б}</span></div>`
     const шанс = `<div class="r-chance"><span>${а} <b>64%</b></span><div class="r-bar r-bar--win"><i style="--p:64%"></i></div><span><b>36%</b> ${б}</span></div>`
     const события = `<ul class="r-ev"><li><time>23:40</time>${а} забрали Рошана</li><li><time>21:05</time>${б} снесли башню на центре</li><li><time>18:30</time>Драка у реки: 3 на 1 в пользу ${а}</li></ul>`
-    const игрок = `<p class="r-pl"><img src="/sandbox-public-2/site/img/players/pure.webp" alt="" /><span>Pure · ${а}<small>игрок матча · 14 / 2 / 11 за две карты</small></span></p>`
+    const игрок = `<p class="r-pl"><img src="/sandbox2/site/img/players/pure.webp" alt="" /><span>Pure · ${а}<small>игрок матча · 14 / 2 / 11 за две карты</small></span></p>`
     const новость = `<a class="r-nw" href="#">Разбор: как ${а} закрыла серию за 82 минуты<small>15 минут назад</small></a>`
     const текст = (t, s) => `<p class="r-txt">${t}<small>${s}</small></p>`
     const карты = {
